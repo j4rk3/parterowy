@@ -5,7 +5,8 @@ import { withGarage } from '@/lib/projects'
 import { supabase } from '@/lib/supabase'
 import ProjectGallery from '@/components/ProjectGallery'
 import PlanViewer from '@/components/PlanViewer'
-export const revalidate = 0
+// ISR: strona serwowana z cache, cena z Supabase odswiezana co 60 s w tle
+export const revalidate = 60
 
 export function generateStaticParams() {
   return withGarage.map((p) => ({ slug: p.slug }))
@@ -53,6 +54,9 @@ export default async function ProjectPage({
     .from('prices')
     .select('price')
     .eq('slug', slug)
+    // gdy Supabase nie odpowiada: bez 3 ponowien (1s+2s+4s), max 3 s i cena z projects.ts
+    .retry(false)
+    .abortSignal(AbortSignal.timeout(3000))
     .single()
 
   const price = priceData?.price ?? project.price

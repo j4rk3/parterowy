@@ -14,6 +14,8 @@ export default function ProjectGrid({ projects }: { projects: Project[] }) {
     supabase
       .from('prices')
       .select('slug, price')
+      .retry(false)
+      .abortSignal(AbortSignal.timeout(3000))
       .then(({ data }) => {
         if (data) {
           const map: Record<string, number> = {}
