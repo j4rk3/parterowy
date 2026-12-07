@@ -76,7 +76,7 @@ export default function Navbar() {
                   : 'bg-gray-900 text-white border border-transparent hover:bg-gray-700'
               }`}
             >
-              577-282-100
+              <span aria-hidden="true">📞</span> 577-282-100
             </a>
           </div>
 
@@ -151,7 +151,7 @@ export default function Navbar() {
             className="mt-4 bg-gray-900 text-white text-base px-4 py-3 rounded-xl text-center font-medium"
             onClick={() => setIsOpen(false)}
           >
-            577-282-100
+            <span aria-hidden="true">📞</span> 577-282-100
           </a>
         </div>
       </div>
