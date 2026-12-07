@@ -4,7 +4,7 @@ import Image from 'next/image'
 import { useState, useEffect } from 'react'
 import { createPortal } from 'react-dom'
 
-export default function PlanViewer({ src, alt, label }: { src: string, alt: string, label: string }) {
+export default function PlanViewer({ src, alt, label, tall = false }: { src: string, alt: string, label: string, tall?: boolean }) {
   const [lightbox, setLightbox] = useState(false)
   const [mounted, setMounted] = useState(false)
   const [loaded, setLoaded] = useState(false)
@@ -30,14 +30,14 @@ export default function PlanViewer({ src, alt, label }: { src: string, alt: stri
     <>
       <div>
         <div
-          className="relative rounded-2xl overflow-hidden h-64 border border-gray-100 cursor-zoom-in"
+          className={`relative rounded-2xl overflow-hidden ${tall ? 'h-80 md:h-[480px]' : 'h-64'} border border-gray-100 cursor-zoom-in`}
           onClick={() => setLightbox(true)}
         >
           <Image
             src={src}
             alt={alt}
             fill
-            sizes="(max-width: 767px) 90vw, 400px"
+            sizes={tall ? '(max-width: 767px) 90vw, 600px' : '(max-width: 767px) 90vw, 400px'}
             className={`object-contain p-4 transition-opacity duration-500 ${loaded ? 'opacity-100' : 'opacity-0'}`}
             onLoad={() => setLoaded(true)}
           />
