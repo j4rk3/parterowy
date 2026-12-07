@@ -159,7 +159,8 @@ export default function Home() {
           <div className="absolute inset-0 bg-black/40" />
 
           {/* Mobile layout */}
-          <div className="md:hidden absolute inset-0 flex flex-col px-6 pt-24 pb-8">
+          {/* Po przywróceniu kafelków: usuń justify-center */}
+          <div className="md:hidden absolute inset-0 flex flex-col justify-center px-6 pt-24 pb-8">
             <div className="text-center mb-5">
               <p className="text-xs uppercase tracking-widest text-white/50 mb-3">
                 S-BUD · Wodzisław Śląski
@@ -174,6 +175,7 @@ export default function Home() {
               </p>
             </div>
 
+            {/* TYMCZASOWO UKRYTE: kafelki „Z garażem” / „Bez garażu”. Aby przywrócić, usuń ten komentarz.
             <div className="flex flex-col gap-4 flex-1">
               <Link
                 href="/parterowy-z-garazem"
@@ -239,11 +241,14 @@ export default function Home() {
                 </div>
               </Link>
             </div>
+            */}
           </div>
 
           {/* Desktop layout */}
-          <div className="hidden md:flex absolute inset-0 flex-col items-center justify-end pb-0 xl:justify-start xl:pt-48 text-center">
+          {/* Po przywróceniu kafelków przywróć: justify-end pb-0 xl:justify-start xl:pt-48 */}
+          <div className="hidden md:flex absolute inset-0 flex-col items-center justify-center text-center">
             <TypewriterHero ready={heroReady} />
+            {/* TYMCZASOWO UKRYTE: kafelki „Z garażem” / „Bez garażu”. Aby przywrócić, usuń ten komentarz.
             <div className="grid grid-cols-2 gap-4 w-full max-w-3xl px-4">
               <Link
                 href="/parterowy-z-garazem"
@@ -308,6 +313,7 @@ export default function Home() {
                 </div>
               </Link>
             </div>
+            */}
           </div>
         </section>
 
