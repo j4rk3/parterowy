@@ -64,7 +64,10 @@ export const projects: Project[] = [
     construction: [
       { name: 'Fundamenty', value: 'płyta fundamentowa' },
       { name: 'Ściany', value: 'pustak ceramiczny' },
-      { name: 'Strop', value: 'drewniany' },
+      {
+        name: 'Strop',
+        value: 'drewniany, piana PUR, płyta karton-gips na ruszcie stalowym',
+      },
       {
         name: 'Dach',
         value:
@@ -128,7 +131,10 @@ export const projects: Project[] = [
     construction: [
       { name: 'Fundamenty', value: 'płyta fundamentowa' },
       { name: 'Ściany', value: 'pustak ceramiczny' },
-      { name: 'Strop', value: 'drewniany' },
+      {
+        name: 'Strop',
+        value: 'drewniany, piana PUR, płyta karton-gips na ruszcie stalowym',
+      },
       {
         name: 'Dach',
         value:
@@ -192,7 +198,10 @@ export const projects: Project[] = [
     construction: [
       { name: 'Fundamenty', value: 'płyta fundamentowa' },
       { name: 'Ściany', value: 'pustak ceramiczny' },
-      { name: 'Strop', value: 'drewniany' },
+      {
+        name: 'Strop',
+        value: 'drewniany, piana PUR, płyta karton-gips na ruszcie stalowym',
+      },
       {
         name: 'Dach',
         value:
@@ -255,7 +264,10 @@ export const projects: Project[] = [
     construction: [
       { name: 'Fundamenty', value: 'płyta fundamentowa' },
       { name: 'Ściany', value: 'pustak ceramiczny' },
-      { name: 'Strop', value: 'drewniany' },
+      {
+        name: 'Strop',
+        value: 'drewniany, piana PUR, płyta karton-gips na ruszcie stalowym',
+      },
       {
         name: 'Dach',
         value:
@@ -314,7 +326,10 @@ export const projects: Project[] = [
     construction: [
       { name: 'Fundamenty', value: 'płyta fundamentowa' },
       { name: 'Ściany', value: 'pustak ceramiczny' },
-      { name: 'Strop', value: 'drewniany' },
+      {
+        name: 'Strop',
+        value: 'drewniany, piana PUR, płyta karton-gips na ruszcie stalowym',
+      },
       {
         name: 'Dach',
         value:
@@ -382,7 +397,10 @@ export const projects: Project[] = [
     construction: [
       { name: 'Fundamenty', value: 'płyta fundamentowa' },
       { name: 'Ściany', value: 'pustak ceramiczny' },
-      { name: 'Strop', value: 'drewniany' },
+      {
+        name: 'Strop',
+        value: 'drewniany, piana PUR, płyta karton-gips na ruszcie stalowym',
+      },
       {
         name: 'Dach',
         value:
@@ -451,7 +469,10 @@ export const projects: Project[] = [
     construction: [
       { name: 'Fundamenty', value: 'płyta fundamentowa' },
       { name: 'Ściany', value: 'pustak ceramiczny' },
-      { name: 'Strop', value: 'drewniany' },
+      {
+        name: 'Strop',
+        value: 'drewniany, piana PUR, płyta karton-gips na ruszcie stalowym',
+      },
       {
         name: 'Dach',
         value:
