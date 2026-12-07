@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { useState, useEffect } from 'react'
 import { usePathname } from 'next/navigation'
 import PhoneIcon from '@/components/PhoneIcon'
+import { withGarage, withoutGarage, type Project } from '@/lib/projects'
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
@@ -48,12 +49,18 @@ export default function Navbar() {
           </Link>
 
           <div className="hidden md:flex items-center gap-8">
-            <Link href="/parterowy-z-garazem" className={linkClass}>
-              Z garażem
-            </Link>
-            <Link href="/parterowy-bez-garazu" className={linkClass}>
-              Bez garażu
-            </Link>
+            <NavDropdown
+              label="Z garażem"
+              href="/parterowy-z-garazem"
+              projects={withGarage}
+              linkClass={linkClass}
+            />
+            <NavDropdown
+              label="Bez garażu"
+              href="/parterowy-bez-garazu"
+              projects={withoutGarage}
+              linkClass={linkClass}
+            />
             <Link href="/obszar-dzialalnosci" className={linkClass}>
               Obszar działalności
             </Link>
@@ -157,5 +164,81 @@ export default function Navbar() {
         </div>
       </div>
     </>
+  )
+}
+
+// Rozwijane menu po najechaniu: lista projektów z miniaturą
+function NavDropdown({
+  label,
+  href,
+  projects,
+  linkClass,
+}: {
+  label: string
+  href: string
+  projects: Project[]
+  linkClass: string
+}) {
+  return (
+    <div className="relative group">
+      <Link
+        href={href}
+        className={`${linkClass} inline-flex items-center gap-1 py-7`}
+        aria-haspopup="true"
+      >
+        {label}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 20 20"
+          fill="currentColor"
+          className="w-3.5 h-3.5 opacity-60 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180"
+        >
+          <path
+            fillRule="evenodd"
+            d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06z"
+            clipRule="evenodd"
+          />
+        </svg>
+      </Link>
+
+      <div className="absolute left-1/2 top-full -translate-x-1/2 -mt-3 pt-3 w-[560px] opacity-0 invisible translate-y-2 transition-all duration-200 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-y-0">
+        <div className="bg-white rounded-2xl border border-gray-100 shadow-xl p-3">
+          <div className="grid grid-cols-2 gap-1">
+            {projects.map((p) => (
+              <Link
+                key={p.slug}
+                href={`${href}/${p.slug}`}
+                className="group/item flex items-center gap-3 rounded-xl p-2 hover:bg-gray-50 transition-colors"
+              >
+                <div className="relative w-24 h-16 shrink-0 overflow-hidden rounded-lg bg-gray-100">
+                  <Image
+                    src={p.images[0]}
+                    alt={p.name}
+                    fill
+                    sizes="96px"
+                    className="object-cover transition-transform duration-500 group-hover/item:scale-110"
+                  />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-sm font-medium text-gray-900">
+                    {p.name}
+                  </div>
+                  <div className="text-xs text-gray-400">
+                    {p.general.usableArea} · {p.general.rooms} pokoje
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+          <Link
+            href={href}
+            className="mt-2 flex items-center justify-between rounded-xl bg-gray-50 px-4 py-3 text-sm text-gray-900 hover:bg-gray-100 transition-colors"
+          >
+            Zobacz wszystkie domy {label.toLowerCase()}
+            <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+      </div>
+    </div>
   )
 }
