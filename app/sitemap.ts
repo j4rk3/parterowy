@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { projects } from '@/lib/projects'
+import { cities } from '@/components/CityPage'
 
 // TODO: potwierdzić docelową domenę produkcyjną (zakładam www.parterowy.com.pl)
 const baseUrl = 'https://www.parterowy.com.pl'
@@ -27,12 +28,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.6,
       lastModified,
     },
-    {
-      url: `${baseUrl}/dom-parterowy-rybnik`,
-      changeFrequency: 'monthly',
+    ...cities.map((city) => ({
+      url: `${baseUrl}/${city.slug}`,
+      changeFrequency: 'monthly' as const,
       priority: 0.7,
       lastModified,
-    },
+    })),
     {
       url: `${baseUrl}/rodo`,
       changeFrequency: 'yearly',

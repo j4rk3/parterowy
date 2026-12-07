@@ -1,10 +1,12 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import { cities } from '@/components/CityPage'
 
 export const metadata = {
   title: 'Obszar działalności — S-BUD Wodzisław Śląski',
   description:
-    'Nasze domy parterowe możecie zobaczyć w następujących lokalizacjach: Rybnik, Żory, Wodzisław Śląski i okolice.',
+    'Nasze domy parterowe możecie zobaczyć w następujących lokalizacjach: Wodzisław Śląski, Jastrzębie-Zdrój, Żory, Rybnik i okolice.',
+  alternates: { canonical: '/obszar-dzialalnosci' },
 }
 
 export default function ObszarDzialalnosci() {
@@ -33,37 +35,40 @@ export default function ObszarDzialalnosci() {
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <Link
-            href="/dom-parterowy-rybnik"
-            className="group overflow-hidden rounded-2xl border border-gray-100 bg-white hover:shadow-md transition-all duration-300"
-          >
-            <div className="relative h-56 overflow-hidden">
-              <Image
-                src="/images/dom-parterowy-rybnik/header.jpg"
-                alt="Firma budowlana Rybnik"
-                fill
-                sizes="(max-width: 767px) 100vw, 50vw"
-                className="object-cover group-hover:scale-105 transition-transform duration-700"
-              />
-            </div>
-            <div className="p-5">
-              <p className="text-xs uppercase tracking-widest text-gray-400 mb-1">
-                Lokalizacja
-              </p>
-              <h2 className="text-base font-medium text-gray-900 mb-1">
-                Firma budowlana Rybnik
-              </h2>
-              <p className="text-sm text-gray-500 mb-4">
-                Domy parterowe w Rybniku i okolicach
-              </p>
-              <div className="flex items-center justify-between">
-                <span className="text-xs text-gray-400">Rybnik i okolice</span>
-                <span className="text-gray-400 group-hover:text-gray-900 transition-colors">
-                  →
-                </span>
+          {cities.map((city) => (
+            <Link
+              key={city.slug}
+              href={`/${city.slug}`}
+              className="group overflow-hidden rounded-2xl border border-gray-100 bg-white hover:shadow-md transition-all duration-300"
+            >
+              <div className="relative h-56 overflow-hidden">
+                <Image
+                  src={city.image}
+                  alt={`Firma budowlana ${city.name}`}
+                  fill
+                  sizes="(max-width: 767px) 100vw, 50vw"
+                  className="object-cover group-hover:scale-105 transition-transform duration-700"
+                />
               </div>
-            </div>
-          </Link>
+              <div className="p-5">
+                <p className="text-xs uppercase tracking-widest text-gray-400 mb-1">
+                  Lokalizacja
+                </p>
+                <h2 className="text-base font-medium text-gray-900 mb-1">
+                  Firma budowlana {city.name}
+                </h2>
+                <p className="text-sm text-gray-500 mb-4">
+                  Domy parterowe w {city.loc} i okolicach
+                </p>
+                <div className="flex items-center justify-between">
+                  <span className="text-xs text-gray-400">{city.name} i okolice</span>
+                  <span className="text-gray-400 group-hover:text-gray-900 transition-colors">
+                    →
+                  </span>
+                </div>
+              </div>
+            </Link>
+          ))}
         </div>
       </div>
     </div>
