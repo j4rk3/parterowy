@@ -31,7 +31,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: 'parterowy-1',
-    name: 'Parterowy 1',
+    name: 'PARTEROWY 1',
     price: 535000,
     hasGarage: true,
     available: true,
@@ -99,7 +99,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'parterowy-4',
-    name: 'Parterowy 4',
+    name: 'PARTEROWY 4',
     price: 559000,
     hasGarage: true,
     available: true,
@@ -166,7 +166,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'parterowy-7',
-    name: 'Parterowy 7',
+    name: 'PARTEROWY 7',
     price: 529000,
     hasGarage: true,
     available: true,
@@ -233,7 +233,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'parterowy-2',
-    name: 'Parterowy 2',
+    name: 'PARTEROWY 2',
     price: 529000,
     hasGarage: false,
     available: true,
@@ -296,7 +296,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'parterowy-3',
-    name: 'Parterowy 3',
+    name: 'PARTEROWY 3',
     price: 475000,
     hasGarage: false,
     available: true,
@@ -358,7 +358,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'parterowy-5',
-    name: 'Parterowy 5',
+    name: 'PARTEROWY 5',
     price: 599000,
     hasGarage: false,
     available: true,
@@ -437,7 +437,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'parterowy-6',
-    name: 'Parterowy 6',
+    name: 'PARTEROWY 6',
     price: 515000,
     hasGarage: false,
     available: true,
