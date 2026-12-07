@@ -83,8 +83,8 @@ export default async function ProjectDetail({
   const price = priceData?.price ?? project.price
 
   return (
-    <div className="bg-white min-h-screen">
-      <div className="max-w-6xl mx-auto px-4 pt-24 pb-20">
+    <div className="bg-white">
+      <div className="max-w-6xl mx-auto px-4 pt-24 pb-2">
         <Link
           href={variant.listHref}
           className="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-gray-900 transition-colors mb-4"

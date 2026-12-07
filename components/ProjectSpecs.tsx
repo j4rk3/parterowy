@@ -150,7 +150,7 @@ export default function ProjectSpecs({ project }: { project: Project }) {
       </div>
 
       {/* Co składa się na cenę */}
-      <div className="mb-6 lg:mb-10">
+      <div className="mb-6 lg:mb-0">
         <p className={heading}>Co składa się na cenę</p>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
           {project.construction.map((item, i) => (
