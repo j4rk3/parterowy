@@ -38,10 +38,14 @@ export function projectMetadata(slug: string, hasGarage: boolean): Metadata {
   const title = `${project.name} — dom parterowy ${variant.phrase} ${project.general.usableArea} | S-BUD Wodzisław Śląski`
   const description = `${project.name}: dom parterowy ${variant.phrase}, ${project.general.usableArea} powierzchni użytkowej, ${project.general.rooms} pokoje. Cena od ${project.price.toLocaleString('pl-PL')} zł brutto. ${project.description}`
 
+  const path = `/${hasGarage ? 'parterowy-z-garazem' : 'parterowy-bez-garazu'}/${project.slug}`
+
   return {
     title,
     description,
+    alternates: { canonical: path },
     openGraph: {
+      url: path,
       title,
       description,
       images: [{ url: project.images[0] }],

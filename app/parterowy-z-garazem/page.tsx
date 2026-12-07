@@ -6,6 +6,7 @@ export const metadata = {
   title: 'Domy parterowe z garażem — S-BUD Wodzisław Śląski',
   description:
     'Sprawdź nasze domy parterowe z garażem. Budujemy od fundamentów po stan deweloperski na Śląsku.',
+  alternates: { canonical: '/parterowy-z-garazem' },
 }
 
 export default function WithGaragePage() {

@@ -4,6 +4,7 @@ export const metadata: Metadata = {
   title: 'Polityka prywatności / RODO — S-BUD Wodzisław Śląski',
   description:
     'Klauzula informacyjna o przetwarzaniu danych osobowych zgodnie z RODO — S-BUD Krzysztof Skibiński Firma Ogólnobudowlana.',
+  alternates: { canonical: '/rodo' },
   robots: {
     index: false,
     follow: true,

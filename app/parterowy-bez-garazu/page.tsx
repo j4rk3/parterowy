@@ -6,6 +6,7 @@ export const metadata = {
   title: 'Domy parterowe bez garażu — S-BUD Wodzisław Śląski',
   description:
     'Sprawdź nasze domy parterowe bez garażu. Maksymalna przestrzeń użytkowa dla rodziny.',
+  alternates: { canonical: '/parterowy-bez-garazu' },
 }
 
 export default function WithoutGaragePage() {
