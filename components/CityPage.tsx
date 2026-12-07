@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import { Accordion } from '@/components/RybnikAccordion'
+import PhoneIcon from '@/components/PhoneIcon'
 
 // Wspólny szablon podstron lokalnych (SEO): /dom-parterowy-<miasto>
 export type City = {
@@ -293,9 +294,9 @@ export default function CityPage({ city }: { city: City }) {
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <a
               href="tel:577282100"
-              className="bg-gray-900 text-white text-sm px-8 py-3.5 rounded-xl hover:bg-gray-700 transition-colors"
+              className="inline-flex items-center justify-center gap-2 bg-gray-900 text-white text-sm px-8 py-3.5 rounded-xl hover:bg-gray-700 transition-colors"
             >
-              Zadzwoń: 577-282-100
+              <PhoneIcon /> Zadzwoń: 577-282-100
             </a>
             <a
               href="mailto:s_bud@onet.pl"

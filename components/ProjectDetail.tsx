@@ -5,6 +5,7 @@ import { withGarage, withoutGarage } from '@/lib/projects'
 import { supabase } from '@/lib/supabase'
 import ProjectGallery from '@/components/ProjectGallery'
 import PlanViewer from '@/components/PlanViewer'
+import PhoneIcon from '@/components/PhoneIcon'
 
 // Wspolny szablon strony pojedynczego projektu.
 // Uzywany przez app/parterowy-z-garazem/[slug] i app/parterowy-bez-garazu/[slug] -
@@ -371,9 +372,9 @@ export default async function ProjectDetail({
           <div className="flex gap-3">
             <a
               href="tel:577282100"
-              className="flex-1 bg-gray-900 text-white text-sm text-center py-3 rounded-xl hover:bg-gray-700 transition-colors"
+              className="flex-1 inline-flex items-center justify-center gap-2 bg-gray-900 text-white text-sm py-3 rounded-xl hover:bg-gray-700 transition-colors"
             >
-              Zadzwoń
+              <PhoneIcon /> Zadzwoń
             </a>
             <a
               href="mailto:s_bud@onet.pl"
@@ -442,9 +443,9 @@ export default async function ProjectDetail({
                 </div>
                 <a
                   href="tel:577282100"
-                  className="block w-full bg-gray-900 text-white text-sm text-center py-3.5 rounded-xl hover:bg-gray-700 transition-colors mb-3"
+                  className="flex w-full items-center justify-center gap-2 bg-gray-900 text-white text-sm py-3.5 rounded-xl hover:bg-gray-700 transition-colors mb-3"
                 >
-                  Zadzwoń: 577-282-100
+                  <PhoneIcon /> Zadzwoń: 577-282-100
                 </a>
                 <a
                   href="mailto:s_bud@onet.pl"

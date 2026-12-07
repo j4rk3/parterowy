@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import Image from 'next/image'
+import PhoneIcon from '@/components/PhoneIcon'
 
 export default function Footer() {
   return (
@@ -79,9 +80,9 @@ export default function Footer() {
               <li>
                 <a
                   href="tel:577282100"
-                  className="hover:text-gray-900 transition-colors"
+                  className="inline-flex items-center gap-2 hover:text-gray-900 transition-colors"
                 >
-                  577-282-100
+                  <PhoneIcon /> 577-282-100
                 </a>
               </li>
               <li>
@@ -207,9 +208,9 @@ export default function Footer() {
                 <li>
                   <a
                     href="tel:577282100"
-                    className="hover:text-gray-900 transition-colors"
+                    className="inline-flex items-center gap-2 hover:text-gray-900 transition-colors"
                   >
-                    577-282-100
+                    <PhoneIcon /> 577-282-100
                   </a>
                 </li>
                 <li>
