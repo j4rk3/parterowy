@@ -104,8 +104,8 @@ export default function Home() {
   const statsRef = useRef<HTMLDivElement>(null)
   const [heroReady, setHeroReady] = useState(false)
 
-  const count1 = useCountUp(80, 1500, statsVisible)
-  const count2 = useCountUp(15, 1500, statsVisible)
+  const count1 = useCountUp(150, 1500, statsVisible)
+  const count2 = useCountUp(20, 1500, statsVisible)
   const count3 = useCountUp(100, 1500, statsVisible)
 
   useEffect(() => {
@@ -319,11 +319,12 @@ export default function Home() {
               {count1}+
             </div>
             <div className="text-xs text-gray-400 uppercase tracking-wider">
-              Zrealizowanych domów
+              Realizacji
             </div>
           </div>
           <div className="py-14 text-center border-r border-gray-100">
             <div className="text-4xl font-medium text-gray-900 mb-2">
+              <span className="text-xl text-gray-500">blisko </span>
               {count2} lat
             </div>
             <div className="text-xs text-gray-400 uppercase tracking-wider">
