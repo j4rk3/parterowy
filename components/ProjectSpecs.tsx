@@ -111,7 +111,7 @@ export default function ProjectSpecs({ project }: { project: Project }) {
             label="Sytuacja działki"
           />
         </div>
-        <div>
+        <div className="md:self-center">
           <p className={heading}>Minimalne wymiary działki</p>
           <div className="grid grid-cols-2 gap-2">
             {[
