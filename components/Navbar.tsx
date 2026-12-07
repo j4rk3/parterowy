@@ -205,10 +205,21 @@ function NavDropdown({
   allLabel: string
   linkClass: string
 }) {
+  // Po kliknięciu panel się chowa i nie wraca, dopóki myszka nie opuści menu
+  const [closed, setClosed] = useState(false)
+  const close = () => {
+    setClosed(true)
+    ;(document.activeElement as HTMLElement | null)?.blur()
+  }
+  const openClass = closed
+    ? ''
+    : 'group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-y-0'
+
   return (
-    <div className="relative group">
+    <div className="relative group" onMouseLeave={() => setClosed(false)}>
       <Link
         href={href}
+        onClick={close}
         className={`${linkClass} inline-flex items-center gap-1 py-7`}
         aria-haspopup="true"
       >
@@ -217,7 +228,7 @@ function NavDropdown({
           aria-hidden="true"
           viewBox="0 0 20 20"
           fill="currentColor"
-          className="w-3.5 h-3.5 opacity-60 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180"
+          className={`w-3.5 h-3.5 opacity-60 transition-transform duration-200 ${closed ? '' : 'group-hover:rotate-180 group-focus-within:rotate-180'}`}
         >
           <path
             fillRule="evenodd"
@@ -227,13 +238,16 @@ function NavDropdown({
         </svg>
       </Link>
 
-      <div className="absolute left-1/2 top-full -translate-x-1/2 -mt-3 pt-3 w-[560px] opacity-0 invisible translate-y-2 transition-all duration-200 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-y-0">
+      <div
+        className={`absolute left-1/2 top-full -translate-x-1/2 -mt-3 pt-3 w-[560px] opacity-0 invisible translate-y-2 transition-all duration-200 ${openClass}`}
+      >
         <div className="bg-white rounded-2xl border border-gray-100 shadow-xl p-3">
           <div className="grid grid-cols-2 gap-1">
             {items.map((p) => (
               <Link
                 key={p.href}
                 href={p.href}
+                onClick={close}
                 className="group/item flex items-center gap-3 rounded-xl p-2 hover:bg-gray-50 transition-colors"
               >
                 <div className="relative w-24 h-16 shrink-0 overflow-hidden rounded-lg bg-gray-100">
@@ -256,6 +270,7 @@ function NavDropdown({
           </div>
           <Link
             href={href}
+            onClick={close}
             className="mt-2 flex items-center justify-between rounded-xl bg-gray-50 px-4 py-3 text-sm text-gray-900 hover:bg-gray-100 transition-colors"
           >
             {allLabel}
