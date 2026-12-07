@@ -54,6 +54,26 @@ export default function Footer() {
               </li>
               <li>
                 <a
+                  href="https://sbud-dom.pl"
+                  target="_blank"
+                  rel="noopener"
+                  className="text-sm hover:text-gray-900 transition-colors"
+                >
+                  sbud-dom.pl
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://sbud-dachy.com.pl"
+                  target="_blank"
+                  rel="noopener"
+                  className="text-sm hover:text-gray-900 transition-colors"
+                >
+                  sbud-dachy.com.pl
+                </a>
+              </li>
+              <li>
+                <a
                   href="#kontakt"
                   className="text-sm text-gray-600 hover:text-gray-900 transition-colors"
                   onClick={(e) => {
@@ -179,6 +199,26 @@ export default function Footer() {
                   >
                     Obszar działalności
                   </Link>
+                </li>
+                <li>
+                  <a
+                    href="https://sbud-dom.pl"
+                    target="_blank"
+                    rel="noopener"
+                    className="text-sm hover:text-gray-900 transition-colors"
+                  >
+                    sbud-dom.pl
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://sbud-dachy.com.pl"
+                    target="_blank"
+                    rel="noopener"
+                    className="text-sm hover:text-gray-900 transition-colors"
+                  >
+                    sbud-dachy.com.pl
+                  </a>
                 </li>
                 <li>
                   <a
