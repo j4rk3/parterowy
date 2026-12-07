@@ -145,12 +145,13 @@ export default function Home() {
             }}
           >
             <Image
-              src="/images/pageMain.jpg"
-              alt="S-BUD domy parterowe"
+              src="/images/parterowy4/wiz2.jpg"
+              alt="S-BUD domy parterowe — nowoczesny dom parterowy z garażem"
               fill
               sizes="100vw"
-              quality={70}
-              className="object-cover object-top md:object-center"
+              // pełna jakość: oryginalny plik bez rekompresji przez next/image
+              unoptimized
+              className="object-cover object-center"
               priority
               onLoad={() => setHeroReady(true)}
             />
