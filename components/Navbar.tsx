@@ -6,6 +6,7 @@ import { useState, useEffect } from 'react'
 import { usePathname } from 'next/navigation'
 import PhoneIcon from '@/components/PhoneIcon'
 import { withGarage, withoutGarage, type Project } from '@/lib/projects'
+import { cities } from '@/lib/cities'
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
@@ -52,18 +53,24 @@ export default function Navbar() {
             <NavDropdown
               label="Z garażem"
               href="/parterowy-z-garazem"
-              projects={withGarage}
+              items={projectItems(withGarage, '/parterowy-z-garazem')}
+              allLabel="Zobacz wszystkie domy z garażem"
               linkClass={linkClass}
             />
             <NavDropdown
               label="Bez garażu"
               href="/parterowy-bez-garazu"
-              projects={withoutGarage}
+              items={projectItems(withoutGarage, '/parterowy-bez-garazu')}
+              allLabel="Zobacz wszystkie domy bez garażu"
               linkClass={linkClass}
             />
-            <Link href="/obszar-dzialalnosci" className={linkClass}>
-              Obszar działalności
-            </Link>
+            <NavDropdown
+              label="Obszar działalności"
+              href="/obszar-dzialalnosci"
+              items={cityItems}
+              allLabel="Zobacz cały obszar działalności"
+              linkClass={linkClass}
+            />
             <a
               href="#kontakt"
               className={linkClass}
@@ -167,16 +174,35 @@ export default function Navbar() {
   )
 }
 
-// Rozwijane menu po najechaniu: lista projektów z miniaturą
+type DropdownItem = { href: string; image: string; title: string; subtitle: string }
+
+const projectItems = (list: Project[], base: string): DropdownItem[] =>
+  list.map((p) => ({
+    href: `${base}/${p.slug}`,
+    image: p.images[0],
+    title: p.name,
+    subtitle: `${p.general.usableArea} · ${p.general.rooms} pokoje`,
+  }))
+
+const cityItems: DropdownItem[] = cities.map((c) => ({
+  href: `/${c.slug}`,
+  image: c.image,
+  title: c.name,
+  subtitle: `Domy parterowe w ${c.loc}`,
+}))
+
+// Rozwijane menu po najechaniu: pozycje z miniaturą
 function NavDropdown({
   label,
   href,
-  projects,
+  items,
+  allLabel,
   linkClass,
 }: {
   label: string
   href: string
-  projects: Project[]
+  items: DropdownItem[]
+  allLabel: string
   linkClass: string
 }) {
   return (
@@ -204,16 +230,16 @@ function NavDropdown({
       <div className="absolute left-1/2 top-full -translate-x-1/2 -mt-3 pt-3 w-[560px] opacity-0 invisible translate-y-2 transition-all duration-200 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-y-0">
         <div className="bg-white rounded-2xl border border-gray-100 shadow-xl p-3">
           <div className="grid grid-cols-2 gap-1">
-            {projects.map((p) => (
+            {items.map((p) => (
               <Link
-                key={p.slug}
-                href={`${href}/${p.slug}`}
+                key={p.href}
+                href={p.href}
                 className="group/item flex items-center gap-3 rounded-xl p-2 hover:bg-gray-50 transition-colors"
               >
                 <div className="relative w-24 h-16 shrink-0 overflow-hidden rounded-lg bg-gray-100">
                   <Image
-                    src={p.images[0]}
-                    alt={p.name}
+                    src={p.image}
+                    alt={p.title}
                     fill
                     sizes="96px"
                     className="object-cover transition-transform duration-500 group-hover/item:scale-110"
@@ -221,11 +247,9 @@ function NavDropdown({
                 </div>
                 <div className="min-w-0">
                   <div className="text-sm font-medium text-gray-900">
-                    {p.name}
+                    {p.title}
                   </div>
-                  <div className="text-xs text-gray-400">
-                    {p.general.usableArea} · {p.general.rooms} pokoje
-                  </div>
+                  <div className="text-xs text-gray-400">{p.subtitle}</div>
                 </div>
               </Link>
             ))}
@@ -234,7 +258,7 @@ function NavDropdown({
             href={href}
             className="mt-2 flex items-center justify-between rounded-xl bg-gray-50 px-4 py-3 text-sm text-gray-900 hover:bg-gray-100 transition-colors"
           >
-            Zobacz wszystkie domy {label.toLowerCase()}
+            {allLabel}
             <span aria-hidden="true">→</span>
           </Link>
         </div>

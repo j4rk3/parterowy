@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { projects } from '@/lib/projects'
-import { cities } from '@/components/CityPage'
+import { cities } from '@/lib/cities'
 
 // TODO: potwierdzić docelową domenę produkcyjną (zakładam www.parterowy.com.pl)
 const baseUrl = 'https://www.parterowy.com.pl'

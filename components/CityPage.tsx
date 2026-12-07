@@ -4,51 +4,9 @@ import type { Metadata } from 'next'
 import { Accordion } from '@/components/RybnikAccordion'
 import PhoneIcon from '@/components/PhoneIcon'
 
-// Wspólny szablon podstron lokalnych (SEO): /dom-parterowy-<miasto>
-export type City = {
-  slug: string // np. 'dom-parterowy-rybnik'
-  name: string // mianownik: 'Rybnik'
-  loc: string // miejscownik (w ...): 'Rybniku'
-  gen: string // dopełniacz (z ...): 'Rybnika'
-  image: string // zdjęcie w nagłówku i na karcie w /obszar-dzialalnosci
-}
+import { type City } from '@/lib/cities'
 
-export const cities: City[] = [
-  {
-    slug: 'dom-parterowy-wodzislaw-slaski',
-    name: 'Wodzisław Śląski',
-    loc: 'Wodzisławiu Śląskim',
-    gen: 'Wodzisławia Śląskiego',
-    image: '/images/parterowy4/wiz1.jpg',
-  },
-  {
-    slug: 'dom-parterowy-jastrzebie-zdroj',
-    name: 'Jastrzębie-Zdrój',
-    loc: 'Jastrzębiu-Zdroju',
-    gen: 'Jastrzębia-Zdroju',
-    image: '/images/dom-parterowy-rybnik/container.jpg',
-  },
-  {
-    slug: 'dom-parterowy-zory',
-    name: 'Żory',
-    loc: 'Żorach',
-    gen: 'Żor',
-    image: '/images/parterowy1/1.jpg',
-  },
-  {
-    slug: 'dom-parterowy-rybnik',
-    name: 'Rybnik',
-    loc: 'Rybniku',
-    gen: 'Rybnika',
-    image: '/images/dom-parterowy-rybnik/header.jpg',
-  },
-]
-
-export function getCity(slug: string): City {
-  const city = cities.find((c) => c.slug === slug)
-  if (!city) throw new Error(`Brak miasta: ${slug}`)
-  return city
-}
+export { cities, getCity, type City } from '@/lib/cities'
 
 export function cityMetadata(city: City): Metadata {
   return {

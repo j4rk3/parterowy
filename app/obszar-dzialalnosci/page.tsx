@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { cities } from '@/components/CityPage'
+import { cities } from '@/lib/cities'
 
 export const metadata = {
   title: 'Obszar działalności — S-BUD Wodzisław Śląski',
