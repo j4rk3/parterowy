@@ -324,7 +324,6 @@ export default function Home() {
           </div>
           <div className="py-14 text-center border-r border-gray-100">
             <div className="text-4xl font-medium text-gray-900 mb-2">
-              <span className="text-xl text-gray-500">blisko </span>
               {count2} lat
             </div>
             <div className="text-xs text-gray-400 uppercase tracking-wider">
