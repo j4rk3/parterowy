@@ -2,6 +2,11 @@
 
 import { useState } from 'react'
 import MapEmbed from './MapEmbed'
+import {
+  normalizePhone,
+  validateContact,
+  type FieldErrors,
+} from '@/lib/contactValidation'
 
 export default function ContactSection() {
   const [form, setForm] = useState({
@@ -14,20 +19,68 @@ export default function ContactSection() {
     'idle' | 'sending' | 'success' | 'error'
   >('idle')
   const [rodo, setRodo] = useState(false)
+  const [errors, setErrors] = useState<FieldErrors>({})
+  const [serverError, setServerError] = useState('')
+
+  const update = (field: 'name' | 'email' | 'phone' | 'message', value: string) => {
+    setForm({ ...form, [field]: value })
+    if (errors[field]) setErrors({ ...errors, [field]: undefined })
+  }
+
+  const inputClass = (field: keyof FieldErrors) =>
+    `border rounded-xl px-4 py-3 text-sm text-gray-900 placeholder:text-gray-300 focus:outline-none transition-colors ${
+      errors[field]
+        ? 'border-red-400 focus:border-red-500'
+        : 'border-gray-200 focus:border-gray-400'
+    }`
 
   const handleSubmit = async (e: React.MouseEvent) => {
     e.preventDefault()
-    if (!rodo) return alert('Proszę zaakceptować klauzulę RODO.')
+    setServerError('')
+    const found = validateContact(form, rodo)
+    setErrors(found)
+    if (Object.values(found).some(Boolean)) {
+      setStatus('idle')
+      return
+    }
     setStatus('sending')
     try {
       const res = await fetch('https://formspree.io/f/mjgqkqpw', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          ...form,
+          email: form.email.trim(),
+          phone: normalizePhone(form.phone).phone,
+        }),
       })
-      if (res.ok) setStatus('success')
-      else setStatus('error')
+      if (res.ok) {
+        setStatus('success')
+        return
+      }
+      // Formspree zwraca błędy pól, np. { errors: [{ field: 'email', message }] }
+      const data = await res.json().catch(() => null)
+      const fieldErrors: FieldErrors = {}
+      for (const err of data?.errors ?? []) {
+        if (err.field === 'email')
+          fieldErrors.email = 'Serwer odrzucił ten adres e-mail. Sprawdź, czy jest poprawny.'
+        else if (err.field === 'phone')
+          fieldErrors.phone = 'Serwer odrzucił ten numer telefonu. Sprawdź, czy jest poprawny.'
+      }
+      setErrors(fieldErrors)
+      setServerError(
+        Object.keys(fieldErrors).length
+          ? 'Popraw zaznaczone pola i wyślij ponownie.'
+          : 'Nie udało się wysłać wiadomości (błąd serwera). Spróbuj ponownie za chwilę lub zadzwoń: 577-282-100.',
+      )
+      setStatus('error')
     } catch {
+      setServerError(
+        'Brak połączenia z serwerem. Sprawdź internet i spróbuj ponownie lub zadzwoń: 577-282-100.',
+      )
       setStatus('error')
     }
   }
@@ -67,12 +120,14 @@ export default function ContactSection() {
                     <input
                       type="text"
                       value={form.name}
-                      onChange={(e) =>
-                        setForm({ ...form, name: e.target.value })
-                      }
+                      onChange={(e) => update('name', e.target.value)}
                       placeholder="Jan Kowalski"
-                      className="border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-900 placeholder:text-gray-300 focus:outline-none focus:border-gray-400 transition-colors"
+                      aria-invalid={!!errors.name}
+                      className={inputClass('name')}
                     />
+                    {errors.name && (
+                      <p className="text-xs text-red-500">{errors.name}</p>
+                    )}
                   </div>
                   <div className="flex flex-col gap-1.5">
                     <label className="text-xs text-gray-500 uppercase tracking-wider">
@@ -81,12 +136,14 @@ export default function ContactSection() {
                     <input
                       type="tel"
                       value={form.phone}
-                      onChange={(e) =>
-                        setForm({ ...form, phone: e.target.value })
-                      }
-                      placeholder="500 000 000"
-                      className="border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-900 placeholder:text-gray-300 focus:outline-none focus:border-gray-400 transition-colors"
+                      onChange={(e) => update('phone', e.target.value)}
+                      placeholder="+48 500 600 700"
+                      aria-invalid={!!errors.phone}
+                      className={inputClass('phone')}
                     />
+                    {errors.phone && (
+                      <p className="text-xs text-red-500">{errors.phone}</p>
+                    )}
                   </div>
                 </div>
                 <div className="flex flex-col gap-1.5">
@@ -96,12 +153,14 @@ export default function ContactSection() {
                   <input
                     type="email"
                     value={form.email}
-                    onChange={(e) =>
-                      setForm({ ...form, email: e.target.value })
-                    }
+                    onChange={(e) => update('email', e.target.value)}
                     placeholder="jan@kowalski.pl"
-                    className="border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-900 placeholder:text-gray-300 focus:outline-none focus:border-gray-400 transition-colors"
+                    aria-invalid={!!errors.email}
+                    className={inputClass('email')}
                   />
+                  {errors.email && (
+                    <p className="text-xs text-red-500">{errors.email}</p>
+                  )}
                 </div>
                 <div className="flex flex-col gap-1.5 flex-1">
                   <label className="text-xs text-gray-500 uppercase tracking-wider">
@@ -109,9 +168,7 @@ export default function ContactSection() {
                   </label>
                   <textarea
                     value={form.message}
-                    onChange={(e) =>
-                      setForm({ ...form, message: e.target.value })
-                    }
+                    onChange={(e) => update('message', e.target.value)}
                     placeholder="Interesuje mnie dom parterowy z garażem..."
                     className="border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-900 placeholder:text-gray-300 focus:outline-none focus:border-gray-400 transition-colors resize-none flex-1 min-h-[120px]"
                   />
@@ -120,7 +177,10 @@ export default function ContactSection() {
                   <input
                     type="checkbox"
                     checked={rodo}
-                    onChange={(e) => setRodo(e.target.checked)}
+                    onChange={(e) => {
+                      setRodo(e.target.checked)
+                      if (errors.rodo) setErrors({ ...errors, rodo: undefined })
+                    }}
                     className="mt-0.5 accent-gray-900"
                   />
                   <span className="text-xs text-gray-400 leading-relaxed">
@@ -136,6 +196,9 @@ export default function ContactSection() {
                     celu odpowiedzi na zapytanie.
                   </span>
                 </label>
+                {errors.rodo && (
+                  <p className="text-xs text-red-500 -mt-2">{errors.rodo}</p>
+                )}
                 <button
                   onClick={handleSubmit}
                   disabled={status === 'sending'}
@@ -143,10 +206,8 @@ export default function ContactSection() {
                 >
                   {status === 'sending' ? 'Wysyłanie...' : 'Wyślij wiadomość'}
                 </button>
-                {status === 'error' && (
-                  <p className="text-xs text-red-500">
-                    Coś poszło nie tak. Spróbuj ponownie lub zadzwoń.
-                  </p>
+                {status === 'error' && serverError && (
+                  <p className="text-xs text-red-500">{serverError}</p>
                 )}
               </div>
             )}
