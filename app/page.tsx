@@ -135,7 +135,7 @@ export default function Home() {
             }}
           >
             <Image
-              src="/images/parterowy4/wiz2.jpg"
+              src="/images/obszar-dzialalnosci/landing.jpg"
               alt="S-BUD domy parterowe — nowoczesny dom parterowy z garażem"
               fill
               sizes="100vw"

@@ -14,7 +14,7 @@ export default function ObszarDzialalnosci() {
     <div className="bg-white min-h-screen">
       <div className="relative w-full h-64 md:h-96">
         <Image
-          src="/images/obszar-dzialalnosci/header.jpg"
+          src="/images/obszar-dzialalnosci/landing.jpg"
           alt="Obszar działalności S-BUD"
           fill
           sizes="100vw"
