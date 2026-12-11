@@ -4,7 +4,7 @@ import Image from 'next/image'
 import { useState, useEffect } from 'react'
 import { createPortal } from 'react-dom'
 
-export default function PlanViewer({ src, alt, label, tall = false }: { src: string, alt: string, label: string, tall?: boolean }) {
+export default function PlanViewer({ src, alt, tall = false }: { src: string, alt: string, label?: string, tall?: boolean }) {
   const [lightbox, setLightbox] = useState(false)
   const [mounted, setMounted] = useState(false)
   const [loaded, setLoaded] = useState(false)
@@ -42,7 +42,6 @@ export default function PlanViewer({ src, alt, label, tall = false }: { src: str
             onLoad={() => setLoaded(true)}
           />
         </div>
-        <p className="text-xs text-gray-400 text-center mt-2">{label}</p>
       </div>
 
       {mounted && lightbox && createPortal(
