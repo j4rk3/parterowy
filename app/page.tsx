@@ -48,22 +48,12 @@ function TypewriterHero({ ready }: { ready: boolean }) {
 
   return (
     <div className="hidden md:block text-center mb-12">
-      <p
-        className={`text-xs uppercase tracking-widest text-white/60 mb-4 whitespace-nowrap transition-opacity duration-700 ${done ? 'opacity-100' : 'opacity-0'}`}
-      >
-        S-BUD Firma Ogólnobudowlana · Wodzisław Śląski
-      </p>
       <h1 className="text-4xl md:text-6xl font-medium text-white leading-tight mb-4 min-h-[1.2em]">
         {displayed}
         <span
           className={`inline-block w-0.5 h-[0.9em] bg-white ml-1 align-middle animate-pulse ${done ? 'opacity-0' : 'opacity-100'} transition-opacity duration-300`}
         />
       </h1>
-      <p
-        className={`hidden md:block text-white/70 text-base max-w-lg mx-auto leading-relaxed transition-opacity duration-700 ${done ? 'opacity-100' : 'opacity-0'}`}
-      >
-        Budujemy od fundamentów po stan deweloperski na Śląsku.
-      </p>
     </div>
   )
 }
@@ -162,17 +152,11 @@ export default function Home() {
           {/* Po przywróceniu kafelków: usuń justify-center */}
           <div className="md:hidden absolute inset-0 flex flex-col justify-center px-6 pt-24 pb-8">
             <div className="text-center mb-5">
-              <p className="text-xs uppercase tracking-widest text-white/50 mb-3">
-                S-BUD · Wodzisław Śląski
-              </p>
-              <h1 className="text-2xl font-medium text-white leading-tight mb-2">
+              <h1 className="text-2xl font-medium text-white leading-tight">
                 Domy parterowe
                 <br />
                 budowane z pasją
               </h1>
-              <p className="text-white/60 text-xs leading-relaxed">
-                Budujemy od fundamentów po stan deweloperski na Śląsku.
-              </p>
             </div>
 
             {/* TYMCZASOWO UKRYTE: kafelki „Z garażem” / „Bez garażu”. Aby przywrócić, usuń ten komentarz.
@@ -315,9 +299,31 @@ export default function Home() {
             </div>
             */}
           </div>
+
+          {/* Wskaźnik przewijania: pokazuje, że pod hero jest dalsza treść */}
+          <a
+            href="#dalej"
+            aria-label="Przewiń w dół"
+            className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/80 hover:text-white transition-colors"
+          >
+            <span className="text-[10px] uppercase tracking-[0.3em]">Przewiń</span>
+            <svg
+              className="w-7 h-7 animate-bounce"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={1.5}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </a>
         </section>
 
         <section
+          id="dalej"
           ref={statsRef}
           className="bg-white grid grid-cols-3 border-b border-gray-100"
         >
