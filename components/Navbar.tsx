@@ -23,7 +23,7 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [transparent])
 
-  const linkClass = `text-base transition-colors ${
+  const linkClass = `text-lg transition-colors ${
     isLight ? 'text-white hover:text-white/70' : 'text-gray-600 hover:text-gray-900'
   }`
 
@@ -42,9 +42,9 @@ export default function Navbar() {
             <Image
               src="/images/logo.png"
               alt="S-BUD Parterowy"
-              width={130}
-              height={67}
-              className="object-contain"
+              width={160}
+              height={82}
+              className="object-contain w-[140px] md:w-[160px] h-auto"
               priority
             />
           </Link>
@@ -85,7 +85,7 @@ export default function Navbar() {
             </a>
             <a
               href="tel:577282100"
-              className={`inline-flex items-center gap-2 text-base px-5 py-2.5 rounded-lg transition-colors ${
+              className={`inline-flex items-center gap-2 text-lg px-5 py-2.5 rounded-lg transition-colors ${
                 isLight
                   ? 'bg-white/15 border border-white/35 text-white hover:bg-white/25'
                   : 'bg-gray-900 text-white border border-transparent hover:bg-gray-700'
@@ -220,7 +220,7 @@ function NavDropdown({
       <Link
         href={href}
         onClick={close}
-        className={`${linkClass} inline-flex items-center gap-1 py-9`}
+        className={`${linkClass} inline-flex items-center gap-1 py-8`}
         aria-haspopup="true"
       >
         {label}
@@ -239,31 +239,31 @@ function NavDropdown({
       </Link>
 
       <div
-        className={`absolute left-1/2 top-full -translate-x-1/2 -mt-3 pt-3 w-[560px] opacity-0 invisible translate-y-2 transition-all duration-200 ${openClass}`}
+        className={`absolute left-1/2 top-full -translate-x-1/2 -mt-3 pt-3 w-[820px] opacity-0 invisible translate-y-2 transition-all duration-200 ${openClass}`}
       >
-        <div className="bg-white rounded-2xl border border-gray-100 shadow-xl p-3">
-          <div className="grid grid-cols-2 gap-1">
+        <div className="bg-white rounded-2xl border border-gray-100 shadow-xl p-4">
+          <div className="grid grid-cols-2 gap-2">
             {items.map((p) => (
               <Link
                 key={p.href}
                 href={p.href}
                 onClick={close}
-                className="group/item flex items-center gap-3 rounded-xl p-2 hover:bg-gray-50 transition-colors"
+                className="group/item flex items-center gap-4 rounded-xl p-2.5 hover:bg-gray-50 transition-colors"
               >
-                <div className="relative w-24 h-16 shrink-0 overflow-hidden rounded-lg bg-gray-100">
+                <div className="relative w-40 h-28 shrink-0 overflow-hidden rounded-lg bg-gray-100">
                   <Image
                     src={p.image}
                     alt={p.title}
                     fill
-                    sizes="96px"
+                    sizes="160px"
                     className="object-cover transition-transform duration-500 group-hover/item:scale-110"
                   />
                 </div>
                 <div className="min-w-0">
-                  <div className="text-sm font-medium text-gray-900">
+                  <div className="text-lg font-medium text-gray-900">
                     {p.title}
                   </div>
-                  <div className="text-xs text-gray-400">{p.subtitle}</div>
+                  <div className="text-base text-gray-500">{p.subtitle}</div>
                 </div>
               </Link>
             ))}
@@ -271,7 +271,7 @@ function NavDropdown({
           <Link
             href={href}
             onClick={close}
-            className="mt-2 flex items-center justify-between rounded-xl bg-gray-50 px-4 py-3 text-sm text-gray-900 hover:bg-gray-100 transition-colors"
+            className="mt-3 flex items-center justify-between rounded-xl bg-gray-50 px-5 py-4 text-lg text-gray-900 hover:bg-gray-100 transition-colors"
           >
             {allLabel}
             <span aria-hidden="true">→</span>

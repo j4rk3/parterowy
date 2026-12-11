@@ -17,7 +17,7 @@ export default function WithoutGaragePage() {
           <p className="text-xs uppercase tracking-widest text-gray-400 mb-3">
             Oferta
           </p>
-          <h1 className="text-3xl font-medium text-gray-900 mb-3">
+          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
             Domy parterowe bez garażu
           </h1>
           <p className="text-gray-500 text-sm max-w-xl leading-relaxed mx-auto">
