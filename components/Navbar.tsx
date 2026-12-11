@@ -23,7 +23,7 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [transparent])
 
-  const linkClass = `text-sm transition-colors ${
+  const linkClass = `text-base transition-colors ${
     isLight ? 'text-white hover:text-white/70' : 'text-gray-600 hover:text-gray-900'
   }`
 
@@ -37,19 +37,19 @@ export default function Navbar() {
         }`}
         style={isLight ? undefined : { backdropFilter: transparent ? 'blur(14px)' : undefined }}
       >
-        <div className="max-w-6xl mx-auto px-4 flex items-center justify-between h-20">
+        <div className="max-w-6xl mx-auto px-4 flex items-center justify-between h-24">
           <Link href="/" className="flex items-center">
             <Image
               src="/images/logo.png"
               alt="S-BUD Parterowy"
-              width={100}
-              height={40}
+              width={130}
+              height={67}
               className="object-contain"
               priority
             />
           </Link>
 
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden md:flex items-center gap-9">
             <NavDropdown
               label="Z garażem"
               href="/parterowy-z-garazem"
@@ -85,7 +85,7 @@ export default function Navbar() {
             </a>
             <a
               href="tel:577282100"
-              className={`inline-flex items-center gap-2 text-sm px-4 py-2 rounded-lg transition-colors ${
+              className={`inline-flex items-center gap-2 text-base px-5 py-2.5 rounded-lg transition-colors ${
                 isLight
                   ? 'bg-white/15 border border-white/35 text-white hover:bg-white/25'
                   : 'bg-gray-900 text-white border border-transparent hover:bg-gray-700'
@@ -97,18 +97,18 @@ export default function Navbar() {
 
           {/* Hamburger — zawsze widoczny ponad menu */}
           <button
-            className="md:hidden flex flex-col justify-center items-center w-8 h-8 gap-1.5 z-[60] relative"
+            className="md:hidden flex flex-col justify-center items-center w-10 h-10 gap-1.5 z-[60] relative"
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Menu"
           >
             <span
-              className={`block h-0.5 w-6 transition-all duration-300 ${isOpen ? 'rotate-45 translate-y-2 bg-white' : 'bg-gray-900'}`}
+              className={`block h-0.5 w-7 transition-all duration-300 ${isOpen ? 'rotate-45 translate-y-2 bg-white' : 'bg-gray-900'}`}
             />
             <span
-              className={`block h-0.5 w-6 transition-all duration-300 ${isOpen ? 'opacity-0 bg-white' : 'bg-gray-900'}`}
+              className={`block h-0.5 w-7 transition-all duration-300 ${isOpen ? 'opacity-0 bg-white' : 'bg-gray-900'}`}
             />
             <span
-              className={`block h-0.5 w-6 transition-all duration-300 ${isOpen ? '-rotate-45 -translate-y-2 bg-white' : 'bg-gray-900'}`}
+              className={`block h-0.5 w-7 transition-all duration-300 ${isOpen ? '-rotate-45 -translate-y-2 bg-white' : 'bg-gray-900'}`}
             />
           </button>
         </div>
@@ -123,7 +123,7 @@ export default function Navbar() {
           onClick={() => setIsOpen(false)}
         />
         <div
-          className={`absolute top-0 left-0 right-0 bg-white/50 backdrop-blur-xl pt-24 pb-8 px-6 flex flex-col gap-1 transition-transform duration-300 ease-in-out ${isOpen ? 'translate-y-0' : '-translate-y-full'}`}
+          className={`absolute top-0 left-0 right-0 bg-white/50 backdrop-blur-xl pt-28 pb-8 px-6 flex flex-col gap-1 transition-transform duration-300 ease-in-out ${isOpen ? 'translate-y-0' : '-translate-y-full'}`}
         >
           <Link
             href="/parterowy-z-garazem"
@@ -220,7 +220,7 @@ function NavDropdown({
       <Link
         href={href}
         onClick={close}
-        className={`${linkClass} inline-flex items-center gap-1 py-7`}
+        className={`${linkClass} inline-flex items-center gap-1 py-9`}
         aria-haspopup="true"
       >
         {label}
@@ -228,7 +228,7 @@ function NavDropdown({
           aria-hidden="true"
           viewBox="0 0 20 20"
           fill="currentColor"
-          className={`w-3.5 h-3.5 opacity-60 transition-transform duration-200 ${closed ? '' : 'group-hover:rotate-180 group-focus-within:rotate-180'}`}
+          className={`w-4 h-4 opacity-60 transition-transform duration-200 ${closed ? '' : 'group-hover:rotate-180 group-focus-within:rotate-180'}`}
         >
           <path
             fillRule="evenodd"

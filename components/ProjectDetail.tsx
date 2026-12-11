@@ -84,7 +84,7 @@ export default async function ProjectDetail({
 
   return (
     <div className="bg-white">
-      <div className="max-w-6xl mx-auto px-4 pt-24 pb-2">
+      <div className="max-w-6xl mx-auto px-4 pt-28 pb-2">
         <Link
           href={variant.listHref}
           className="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-gray-900 transition-colors mb-4"
@@ -239,7 +239,7 @@ export default async function ProjectDetail({
               <ProjectGallery images={project.images} name={project.name} />
             </div>
             <div className="col-span-1">
-              <div className="border border-gray-100 rounded-2xl p-6 sticky top-24">
+              <div className="border border-gray-100 rounded-2xl p-6 sticky top-28">
                 <div className="inline-flex items-center gap-2 bg-gray-50 text-gray-500 text-xs px-3 py-1.5 rounded-lg mb-4">
                   {variant.badge}
                 </div>
