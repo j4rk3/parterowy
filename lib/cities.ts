@@ -16,18 +16,18 @@ export const cities: City[] = [
     image: '/images/obszar-dzialalnosci/swd.png',
   },
   {
-    slug: 'dom-parterowy-jastrzebie-zdroj',
-    name: 'Jastrzębie-Zdrój',
-    loc: 'Jastrzębiu-Zdroju',
-    gen: 'Jastrzębia-Zdroju',
-    image: '/images/obszar-dzialalnosci/jbie.png',
-  },
-  {
     slug: 'dom-parterowy-zory',
     name: 'Żory',
     loc: 'Żorach',
     gen: 'Żor',
     image: '/images/obszar-dzialalnosci/zory.jpg',
+  },
+  {
+    slug: 'dom-parterowy-jastrzebie-zdroj',
+    name: 'Jastrzębie-Zdrój',
+    loc: 'Jastrzębiu-Zdroju',
+    gen: 'Jastrzębia-Zdroju',
+    image: '/images/obszar-dzialalnosci/jbie.png',
   },
   {
     slug: 'dom-parterowy-rybnik',
