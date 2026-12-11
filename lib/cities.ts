@@ -20,7 +20,7 @@ export const cities: City[] = [
     name: 'Jastrzębie-Zdrój',
     loc: 'Jastrzębiu-Zdroju',
     gen: 'Jastrzębia-Zdroju',
-    image: '/images/obszar-dzialalnosci/jbie.jpg',
+    image: '/images/obszar-dzialalnosci/jbie.png',
   },
   {
     slug: 'dom-parterowy-zory',
