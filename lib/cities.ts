@@ -13,28 +13,28 @@ export const cities: City[] = [
     name: 'Wodzisław Śląski',
     loc: 'Wodzisławiu Śląskim',
     gen: 'Wodzisławia Śląskiego',
-    image: '/images/parterowy4/wiz1.jpg',
+    image: '/images/obszar-dzialalnosci/swd.png',
   },
   {
     slug: 'dom-parterowy-jastrzebie-zdroj',
     name: 'Jastrzębie-Zdrój',
     loc: 'Jastrzębiu-Zdroju',
     gen: 'Jastrzębia-Zdroju',
-    image: '/images/dom-parterowy-rybnik/container.jpg',
+    image: '/images/obszar-dzialalnosci/jbie.jpg',
   },
   {
     slug: 'dom-parterowy-zory',
     name: 'Żory',
     loc: 'Żorach',
     gen: 'Żor',
-    image: '/images/parterowy1/1.jpg',
+    image: '/images/obszar-dzialalnosci/zory.jpg',
   },
   {
     slug: 'dom-parterowy-rybnik',
     name: 'Rybnik',
     loc: 'Rybniku',
     gen: 'Rybnika',
-    image: '/images/dom-parterowy-rybnik/header.jpg',
+    image: '/images/obszar-dzialalnosci/rybnik.jpg',
   },
 ]
 
