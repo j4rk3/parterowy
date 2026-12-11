@@ -138,7 +138,7 @@ export default function ProjectSpecs({ project }: { project: Project }) {
       {/* Powierzchnia użytkowa (lewo) + rzut parteru (prawo) */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 mb-6 lg:mb-10 items-start">
         <RoomTiles project={project} />
-        <div className="md:sticky md:top-24">
+        <div className="md:sticky md:top-28">
           <p className={heading}>Rzut parteru</p>
           <PlanViewer
             src={project.floorPlan}
