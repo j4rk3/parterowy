@@ -134,6 +134,16 @@ export default function Home() {
               transform: `translateY(${parallaxY * 0.3}px)`,
             }}
           >
+            {/* Telefon: rozmyte tło z tego samego zdjęcia, żeby nad i pod całym domem nie było pustych pasów */}
+            <Image
+              src="/images/obszar-dzialalnosci/landing.jpg"
+              alt=""
+              aria-hidden="true"
+              fill
+              sizes="100vw"
+              unoptimized
+              className="md:hidden object-cover object-center blur-2xl scale-110"
+            />
             <Image
               src="/images/obszar-dzialalnosci/landing.jpg"
               alt="S-BUD domy parterowe — nowoczesny dom parterowy z garażem"
@@ -141,7 +151,8 @@ export default function Home() {
               sizes="100vw"
               // pełna jakość: oryginalny plik bez rekompresji przez next/image
               unoptimized
-              className="object-cover object-center"
+              // telefon: całe zdjęcie (bez przycinania), komputer: na cały ekran
+              className="object-contain md:object-cover object-center"
               priority
               onLoad={() => setHeroReady(true)}
             />
@@ -150,7 +161,8 @@ export default function Home() {
 
           {/* Mobile layout */}
           {/* Po przywróceniu kafelków: usuń justify-center */}
-          <div className="md:hidden absolute inset-0 flex flex-col justify-center px-6 pt-24 pb-8">
+          {/* Telefon: napis nad zdjęciem domu, żeby go nie zasłaniał */}
+          <div className="md:hidden absolute inset-0 flex flex-col justify-start px-6 pt-40 pb-8">
             <div className="text-center mb-5">
               <h1 className="text-2xl font-medium text-white leading-tight">
                 Domy parterowe
