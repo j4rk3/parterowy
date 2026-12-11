@@ -156,6 +156,7 @@ export default function ProjectSpecs({ project }: { project: Project }) {
             src={project.sitePlan}
             alt="Sytuacja działki"
             label="Sytuacja działki"
+            tall
           />
         </div>
         <div className="md:self-center">
