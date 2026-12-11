@@ -20,7 +20,7 @@ export default function Footer() {
             />
             <p className="text-sm leading-relaxed">
               Firma ogólnobudowlana S-BUD. Budujemy domy parterowe od
-              fundamentów po stan deweloperski na Śląsku.
+              fundamentów po stan deweloperski.
             </p>
           </div>
           <div>

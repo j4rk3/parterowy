@@ -161,13 +161,16 @@ export default async function ProjectDetail({
             </p>
           </div>
 
-          {/* 4. Kula */}
+          {/* 7. Szczegóły: działka, powierzchnia użytkowa + rzut, cena */}
+          <ProjectSpecs project={project} />
+
+          {/* Wirtualny spacer — na dole strony */}
           {project.kulaUrls && project.kulaUrls.length > 0 ? (
-            <div className="mb-6 flex flex-col gap-6">
+            <div className="mt-6 mb-6 flex flex-col gap-6">
               {project.kulaUrls.map((kula) => (
                 <div key={kula.url}>
                   <p className="text-xs uppercase tracking-widest text-gray-400 mb-3">
-                    Spacer wirtualny — {kula.label}
+                    Wirtualny spacer — {kula.label}
                   </p>
                   <div className="rounded-2xl overflow-hidden border border-gray-100">
                     <iframe
@@ -189,9 +192,9 @@ export default async function ProjectDetail({
             </div>
           ) : (
             project.kulaUrl && (
-              <div className="mb-6">
+              <div className="mt-6 mb-6">
                 <p className="text-xs uppercase tracking-widest text-gray-400 mb-3">
-                  Spacer wirtualny
+                  Wirtualny spacer
                 </p>
                 <div className="rounded-2xl overflow-hidden border border-gray-100">
                   <iframe
@@ -211,9 +214,6 @@ export default async function ProjectDetail({
               </div>
             )
           )}
-
-          {/* 7. Szczegóły: działka, powierzchnia użytkowa + rzut, cena */}
-          <ProjectSpecs project={project} />
 
           {/* 13. Kontakt */}
           <div className="flex gap-3">
@@ -319,12 +319,15 @@ export default async function ProjectDetail({
             </p>
           </div>
 
+          <ProjectSpecs project={project} />
+
+          {/* Wirtualny spacer — na dole strony */}
           {project.kulaUrls && project.kulaUrls.length > 0 ? (
-            <div className="mb-16 flex flex-col gap-10">
+            <div className="mt-16 flex flex-col gap-10">
               {project.kulaUrls.map((kula) => (
                 <div key={kula.url}>
                   <p className="text-xs uppercase tracking-widest text-gray-400 mb-6">
-                    Spacer wirtualny — {kula.label}
+                    Wirtualny spacer — {kula.label}
                   </p>
                   <div className="rounded-2xl overflow-hidden border border-gray-100">
                     <iframe
@@ -346,9 +349,9 @@ export default async function ProjectDetail({
             </div>
           ) : (
             project.kulaUrl && (
-              <div className="mb-16">
+              <div className="mt-16">
                 <p className="text-xs uppercase tracking-widest text-gray-400 mb-6">
-                  Spacer wirtualny
+                  Wirtualny spacer
                 </p>
                 <div className="rounded-2xl overflow-hidden border border-gray-100">
                   <iframe
@@ -368,8 +371,6 @@ export default async function ProjectDetail({
               </div>
             )
           )}
-
-          <ProjectSpecs project={project} />
         </div>
       </div>
     </div>

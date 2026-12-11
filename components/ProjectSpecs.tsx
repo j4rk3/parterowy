@@ -1,14 +1,61 @@
+import type { ReactElement } from 'react'
 import type { Project } from '@/lib/projects'
 import PlanViewer from '@/components/PlanViewer'
 
 // Sekcje szczegółów projektu w trybie kafelkowym:
 // sytuacja działki + minimalne wymiary, powierzchnia użytkowa + rzut parteru, co składa się na cenę.
 
+type Icon = string | ReactElement
+
+// Pralka (pomieszczenie gospodarcze): brak takiej emotki, więc własna ikonka w stylu emoji
+function WashingMachineIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="w-[1em] h-[1em]">
+      <rect x="3" y="2" width="18" height="20" rx="2.5" fill="#f3f4f6" stroke="#6b7280" strokeWidth="1.3" />
+      <line x1="3" y1="6.5" x2="21" y2="6.5" stroke="#6b7280" strokeWidth="1.1" />
+      <circle cx="6.5" cy="4.3" r="0.9" fill="#6b7280" />
+      <circle cx="9.3" cy="4.3" r="0.9" fill="#6b7280" />
+      <rect x="14" y="3.5" width="4.5" height="1.6" rx="0.8" fill="#9ca3af" />
+      <circle cx="12" cy="14" r="5.3" fill="#dbeafe" stroke="#6b7280" strokeWidth="1.3" />
+      <path d="M7.6 14.6c1.4 1 2.9 1 4.4 0s3-1 4.4 0" fill="none" stroke="#60a5fa" strokeWidth="1.3" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+// Szara ściana z gładzią (tynki)
+function PlasterWallIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="w-[1em] h-[1em]">
+      <rect x="2" y="3" width="20" height="18" rx="2" fill="#9ca3af" />
+      <path d="M5 8c2-1.2 4-1.2 6 0s4 1.2 6 0M5 13c2-1.2 4-1.2 6 0s4 1.2 6 0M5 18c2-1.2 4-1.2 6 0s4 1.2 6 0" fill="none" stroke="#d1d5db" strokeWidth="1.2" strokeLinecap="round" />
+      <rect x="2" y="3" width="20" height="18" rx="2" fill="none" stroke="#6b7280" strokeWidth="1" />
+    </svg>
+  )
+}
+
+// Posadzka betonowa: szara płyta z drobnym kruszywem
+function ConcreteIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="w-[1em] h-[1em]">
+      <rect x="2" y="3" width="20" height="18" rx="2" fill="#a8a29e" stroke="#78716c" strokeWidth="1" />
+      <circle cx="6" cy="7" r="0.9" fill="#78716c" />
+      <circle cx="11" cy="9" r="0.7" fill="#d6d3d1" />
+      <circle cx="17" cy="6.5" r="0.8" fill="#78716c" />
+      <circle cx="8" cy="13" r="0.7" fill="#d6d3d1" />
+      <circle cx="14" cy="14" r="0.9" fill="#78716c" />
+      <circle cx="18.5" cy="11.5" r="0.7" fill="#d6d3d1" />
+      <circle cx="5.5" cy="17.5" r="0.8" fill="#78716c" />
+      <circle cx="11.5" cy="18" r="0.7" fill="#d6d3d1" />
+      <circle cx="17.5" cy="17.5" r="0.8" fill="#78716c" />
+    </svg>
+  )
+}
+
 // Emotka dla pomieszczenia (kolejność ma znaczenie: bardziej szczegółowe najpierw)
-const roomIcons: [string, string][] = [
+const roomIcons: [string, Icon][] = [
   ['techniczne', '🧹'],
+  ['gospodarcze', <WashingMachineIcon key="wm" />],
   ['pralnia', '🧺'],
-  ['gospodarcze', '🧹'],
   ['kotłownia', '🔥'],
   ['garaż', '🚗'],
   ['sypialnia', '🛏️'],
@@ -25,29 +72,29 @@ const roomIcons: [string, string][] = [
 ]
 
 // Emotka dla pozycji „Co składa się na cenę”
-const constructionIcons: [string, string][] = [
+const constructionIcons: [string, Icon][] = [
   ['fundamenty', '🏗️'],
   ['ściany', '🧱'],
   ['strop', '🪵'],
   ['dach', '🏠'],
   ['okna', '🪟'],
   ['stolarka', '🚪'],
-  ['tynki', '🖌️'],
-  ['posadzki', '🟫'],
+  ['tynki', <PlasterWallIcon key="pw" />],
+  ['posadzki', <ConcreteIcon key="cc" />],
   ['instalacje', '🔌'],
   ['elewacja', '🎨'],
 ]
 
-function iconFor(name: string, map: [string, string][], fallback: string) {
+function iconFor(name: string, map: [string, Icon][], fallback: Icon) {
   const n = name.toLowerCase()
   return map.find(([key]) => n.includes(key))?.[1] ?? fallback
 }
 
 const heading = 'text-xs uppercase tracking-widest text-gray-400 mb-3'
 
-function Emoji({ children }: { children: string }) {
+function Emoji({ children }: { children: Icon }) {
   return (
-    <span aria-hidden="true" className="text-2xl leading-none">
+    <span aria-hidden="true" className="text-2xl leading-none inline-flex">
       {children}
     </span>
   )
