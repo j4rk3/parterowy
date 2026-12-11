@@ -41,7 +41,7 @@ export default function SeoSection() {
       {/* Intro — tekst na tle zdjęcia */}
       <section className="relative py-32 px-4 overflow-hidden">
         <Image
-          src="/images/pageSEO.jpg"
+          src="/images/obszar-dzialalnosci/tyl.png"
           alt="Domy parterowe S-BUD"
           fill
           sizes="100vw"
