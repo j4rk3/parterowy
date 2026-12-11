@@ -56,7 +56,7 @@ export default function SeoSection() {
               O nas
             </p>
             <h2 className="text-3xl md:text-4xl font-medium text-white mb-6">
-              Domy parterowe Wodzisław Śląski
+              Domy parterowe
             </h2>
             <p className="text-white/70 text-sm leading-relaxed mb-4">
               Nasza firma S-BUD z Wodzisławia Śląskiego specjalizuje się w
@@ -133,7 +133,7 @@ export default function SeoSection() {
               Podsumowanie
             </p>
             <p className="text-white/80 text-base leading-relaxed">
-              Domy parterowe Wodzisław Śląski to doskonała opcja dla rodzin z
+              Domy parterowe to doskonała opcja dla rodzin z
               dziećmi, seniorów i wszystkich, którzy lubią prostą i wygodną
               przestrzeń. Parterówka od S-BUD łączy nowoczesny design z
               funkcjonalnością. Jeśli marzysz o domu, w którym każdy krok jest
