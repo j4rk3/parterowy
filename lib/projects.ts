@@ -374,7 +374,7 @@ export const projects: Project[] = [
       rooms: '3+1',
       type: 'murowany',
     },
-    plotDimensions: { width: '22.61 m', length: '27.78 m' },
+    plotDimensions: { width: '23.25 m', length: '25.80 m' },
     rooms: [
       { name: 'Pokój dzienny', area: '31.45 m²' },
       { name: 'Kuchnia', area: '10.85 m²' },
@@ -453,7 +453,7 @@ export const projects: Project[] = [
       rooms: 3,
       type: 'murowany',
     },
-    plotDimensions: { width: '22.61 m', length: '27.78 m' },
+    plotDimensions: { width: '19.34 m', length: '22.24 m' },
     rooms: [
       { name: 'Wiatrołap', area: '2.30 m²' },
       { name: 'Komunikacja', area: '11.05 m²' },
