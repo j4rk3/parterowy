@@ -337,30 +337,29 @@ export default function Home() {
         <section
           id="dalej"
           ref={statsRef}
-          className="bg-white grid grid-cols-3 border-b border-gray-100"
+          className="bg-white px-4 py-8 border-b border-gray-100"
         >
-          <div className="py-14 text-center border-r border-gray-100">
-            <div className="text-4xl font-medium text-gray-900 mb-2">
-              {count1}+
+          <div className="max-w-md mx-auto text-center divide-y divide-gray-100">
+            <div className="py-8">
+              <div className="text-base md:text-lg text-gray-500">Ponad</div>
+              <div className="my-1 text-5xl md:text-6xl font-medium text-gray-900 tabular-nums">
+                {count1}+
+              </div>
+              <div className="text-base md:text-lg text-gray-500">realizacji</div>
             </div>
-            <div className="text-xs text-gray-400 uppercase tracking-wider">
-              Realizacji
+            <div className="py-8">
+              <div className="text-base md:text-lg text-gray-500">Blisko</div>
+              <div className="my-1 text-5xl md:text-6xl font-medium text-gray-900 tabular-nums">
+                {count2} lat
+              </div>
+              <div className="text-base md:text-lg text-gray-500">doświadczenia</div>
             </div>
-          </div>
-          <div className="py-14 text-center border-r border-gray-100">
-            <div className="text-4xl font-medium text-gray-900 mb-2">
-              {count2} lat
-            </div>
-            <div className="text-xs text-gray-400 uppercase tracking-wider">
-              Doświadczenia
-            </div>
-          </div>
-          <div className="py-14 text-center">
-            <div className="text-4xl font-medium text-gray-900 mb-2">
-              {count3}%
-            </div>
-            <div className="text-xs text-gray-400 uppercase tracking-wider">
-              Stan deweloperski w cenie
+            <div className="py-8">
+              <div className="text-base md:text-lg text-gray-500">W cenie</div>
+              <div className="my-1 text-5xl md:text-6xl font-medium text-gray-900 tabular-nums">
+                {count3}%
+              </div>
+              <div className="text-base md:text-lg text-gray-500">stan deweloperski</div>
             </div>
           </div>
         </section>
