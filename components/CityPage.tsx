@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import { Accordion } from '@/components/RybnikAccordion'
+import PageHero from '@/components/PageHero'
 import PhoneIcon from '@/components/PhoneIcon'
 
 import { type City } from '@/lib/cities'
@@ -68,29 +69,25 @@ export default function CityPage({ city }: { city: City }) {
   return (
     <div className="bg-white min-h-screen">
       {/* Hero */}
-      <div className="relative w-full h-64 md:h-[500px]">
-        <Image
-          src={city.image}
-          alt={`Nowoczesny dom parterowy z ogrodem zlokalizowany w ${city.loc}`}
-          fill
-          sizes="100vw"
-          className="object-cover object-center"
-          priority
-        />
-        <div className="absolute inset-0 bg-black/45" />
-        <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
-          <p className="text-xs uppercase tracking-widest text-white/60 mb-3">
-            S-BUD · {city.name}
-          </p>
-          <h1 className="text-2xl md:text-4xl font-medium text-white max-w-3xl leading-tight">
-            Firma budowlana {city.name} – Domy parterowe od projektu po wykończenie
-          </h1>
-        </div>
-      </div>
+      <PageHero
+        src={city.image}
+        width={city.imageWidth}
+        height={city.imageHeight}
+        alt={`Nowoczesny dom parterowy z ogrodem zlokalizowany w ${city.loc}`}
+        heightClass="md:h-[500px]"
+        overlayClass="bg-black/45"
+      >
+        <p className="text-xs uppercase tracking-widest text-white/60 mb-3">
+          S-BUD · {city.name}
+        </p>
+        <h1 className="text-2xl md:text-4xl font-medium text-white max-w-3xl leading-tight">
+          Firma budowlana {city.name} – Domy parterowe od projektu po wykończenie
+        </h1>
+      </PageHero>
 
       <div className="max-w-4xl mx-auto px-4 py-16">
         {/* Intro */}
-        <p className="text-gray-600 text-sm leading-relaxed mb-4">
+        <p className="text-gray-600 text-sm leading-relaxed text-center md:text-left mb-4">
           Budowa domu to jedna z najważniejszych życiowych decyzji. Własny dom
           oznacza nie tylko przestrzeń, ale też bezpieczeństwo, niezależność i
           poczucie stabilizacji. W naszej ofercie jako firma budowlana {city.name} –
@@ -99,7 +96,7 @@ export default function CityPage({ city }: { city: City }) {
           zapewniając pełne wsparcie na każdym etapie – od wyboru projektu po
           oddanie gotowego domu do użytku.
         </p>
-        <p className="text-gray-600 text-sm leading-relaxed mb-16">
+        <p className="text-gray-600 text-sm leading-relaxed text-center md:text-left mb-16">
           Jako lokalna firma remontowo-budowlana z {city.gen} działamy z pasją i
           zaangażowaniem. Współpracujemy z klientami indywidualnymi i oferujemy
           usługi budowlane najwyższej jakości. Tworzymy domy, które łączą
@@ -129,7 +126,7 @@ export default function CityPage({ city }: { city: City }) {
         </div>
 
         {/* Zdjęcie środkowe */}
-        <div className="relative rounded-2xl overflow-hidden h-64 md:h-96 mb-16">
+        <div className="relative rounded-2xl overflow-hidden aspect-square md:aspect-auto md:h-96 mb-16">
           <Image
             src="/images/dom-parterowy-rybnik/nowoczesny.png"
             alt={`Pracownicy wykonujący usługi budowlane w ${city.loc}`}
@@ -182,7 +179,7 @@ export default function CityPage({ city }: { city: City }) {
         </div>
 
         {/* Zdjęcie container-left */}
-        <div className="relative rounded-2xl overflow-hidden h-64 md:h-80 mb-16">
+        <div className="relative rounded-2xl overflow-hidden aspect-[3/2] md:aspect-auto md:h-80 mb-16">
           <Image
             src="/images/dom-parterowy-rybnik/container-left.png"
             alt={`Firma budowlana ${city.name}`}
@@ -219,7 +216,7 @@ export default function CityPage({ city }: { city: City }) {
         </div>
 
         {/* Zdjęcie container */}
-        <div className="relative rounded-2xl overflow-hidden h-64 md:h-96 mb-16">
+        <div className="relative rounded-2xl overflow-hidden aspect-[4/3] md:aspect-auto md:h-96 mb-16">
           <Image
             src="/images/dom-parterowy-rybnik/container.jpg"
             alt={`Elegancki dom parterowy w ${city.loc}`}

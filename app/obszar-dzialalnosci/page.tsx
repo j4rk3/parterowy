@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import PageHero from '@/components/PageHero'
 import { cities } from '@/lib/cities'
 
 export const metadata = {
@@ -12,22 +13,19 @@ export const metadata = {
 export default function ObszarDzialalnosci() {
   return (
     <div className="bg-white min-h-screen">
-      <div className="relative w-full h-64 md:h-96">
-        <Image
-          src="/images/obszar-dzialalnosci/landing.jpg"
-          alt="Obszar działalności S-BUD"
-          fill
-          sizes="100vw"
-          className="object-cover object-center"
-          priority
-        />
-        <div className="absolute inset-0 bg-black/40" />
-        <div className="absolute inset-0 flex items-center justify-center">
-          <h1 className="text-3xl md:text-5xl font-medium text-white">
-            Obszar działalności
-          </h1>
-        </div>
-      </div>
+      <PageHero
+        src="/images/obszar-dzialalnosci/landing.jpg"
+        width={1774}
+        height={887}
+        alt="Obszar działalności S-BUD"
+        heightClass="md:h-96"
+        overlayClass="bg-black/40"
+        cropDriveway
+      >
+        <h1 className="text-3xl md:text-5xl font-medium text-white">
+          Obszar działalności
+        </h1>
+      </PageHero>
 
       <div className="max-w-4xl mx-auto px-4 py-16">
         <p className="text-gray-600 text-base leading-relaxed mb-10">
@@ -41,13 +39,14 @@ export default function ObszarDzialalnosci() {
               href={`/${city.slug}`}
               className="group overflow-hidden rounded-2xl border border-gray-100 bg-white hover:shadow-md transition-all duration-300"
             >
-              <div className="relative h-56 overflow-hidden">
+              <div className="relative md:h-56 overflow-hidden">
                 <Image
                   src={city.image}
                   alt={`Firma budowlana ${city.name}`}
-                  fill
+                  width={city.imageWidth}
+                  height={city.imageHeight}
                   sizes="(max-width: 767px) 100vw, 50vw"
-                  className="object-cover group-hover:scale-105 transition-transform duration-700"
+                  className="w-full h-auto md:h-full md:object-cover group-hover:scale-105 transition-transform duration-700"
                 />
               </div>
               <div className="p-5">

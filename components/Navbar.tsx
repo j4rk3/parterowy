@@ -99,16 +99,17 @@ export default function Navbar() {
           <button
             className="md:hidden flex flex-col justify-center items-center w-10 h-10 gap-1.5 z-[60] relative"
             onClick={() => setIsOpen(!isOpen)}
-            aria-label="Menu"
+            aria-label={isOpen ? 'Zamknij menu' : 'Menu'}
+            aria-expanded={isOpen}
           >
             <span
-              className={`block h-0.5 w-7 transition-all duration-300 ${isOpen ? 'rotate-45 translate-y-2 bg-white' : 'bg-gray-900'}`}
+              className={`block h-0.5 w-7 bg-gray-900 transition-all duration-300 ${isOpen ? 'rotate-45 translate-y-2' : ''}`}
             />
             <span
-              className={`block h-0.5 w-7 transition-all duration-300 ${isOpen ? 'opacity-0 bg-white' : 'bg-gray-900'}`}
+              className={`block h-0.5 w-7 bg-gray-900 transition-all duration-300 ${isOpen ? 'opacity-0' : ''}`}
             />
             <span
-              className={`block h-0.5 w-7 transition-all duration-300 ${isOpen ? '-rotate-45 -translate-y-2 bg-white' : 'bg-gray-900'}`}
+              className={`block h-0.5 w-7 bg-gray-900 transition-all duration-300 ${isOpen ? '-rotate-45 -translate-y-2' : ''}`}
             />
           </button>
         </div>
@@ -148,7 +149,7 @@ export default function Navbar() {
           </Link>
           <a
             href="#kontakt"
-            className="text-lg font-medium text-white py-3 border-b border-white/10 hover:text-white/60 transition-colors block"
+            className="text-lg font-medium text-gray-900 py-3 border-b border-gray-100 hover:text-white/60 transition-colors block"
             onClick={() => {
               setIsOpen(false)
               setTimeout(() => {
