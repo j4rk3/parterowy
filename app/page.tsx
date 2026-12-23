@@ -125,7 +125,8 @@ export default function Home() {
 
   return (
     <div>
-      <section className="relative w-full h-screen min-h-[700px] overflow-hidden">
+      {/* Telefon: sekcja trochę wyższa niż ekran, żeby pod paskiem przeglądarki nie było widać białego tła następnej sekcji */}
+      <section className="relative w-full h-[calc(100lvh+5rem)] md:h-screen min-h-[700px] overflow-hidden">
           <div
             className="absolute w-full"
             style={{
@@ -312,11 +313,11 @@ export default function Home() {
             */}
           </div>
 
-          {/* Wskaźnik przewijania: pokazuje, że pod hero jest dalsza treść */}
+          {/* Wskaźnik przewijania: pokazuje, że pod hero jest dalsza treść. Telefon: nad paskiem przeglądarki */}
           <a
             href="#dalej"
             aria-label="Przewiń w dół"
-            className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/80 hover:text-white transition-colors"
+            className="absolute top-[calc(100svh-6.5rem)] md:top-auto md:bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/80 hover:text-white transition-colors"
           >
             <span className="text-[10px] uppercase tracking-[0.3em]">Przewiń</span>
             <svg

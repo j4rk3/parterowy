@@ -40,6 +40,18 @@ export default function SeoSection() {
     <div>
       {/* Intro — tekst na tle zdjęcia */}
       <section className="relative py-32 px-4 overflow-hidden">
+        {/* Telefon: rozmyte tło z tego samego zdjęcia, całe zdjęcie jest niżej, między nagłówkiem a tekstem */}
+        <Image
+          src="/images/obszar-dzialalnosci/tyl.png"
+          alt=""
+          aria-hidden="true"
+          fill
+          sizes="100vw"
+          quality={65}
+          loading="lazy"
+          className="md:hidden object-cover object-center blur-2xl scale-110"
+        />
+        {/* Komputer: zdjęcie na całą sekcję */}
         <Image
           src="/images/obszar-dzialalnosci/tyl.png"
           alt="Domy parterowe S-BUD"
@@ -47,7 +59,7 @@ export default function SeoSection() {
           sizes="100vw"
           quality={65}
           loading="lazy"
-          className="object-cover object-center"
+          className="hidden md:block object-cover object-center"
         />
         <div className="absolute inset-0 bg-black/55" />
         <div className="relative max-w-3xl mx-auto text-center">
@@ -58,6 +70,17 @@ export default function SeoSection() {
             <h2 className="text-3xl md:text-4xl font-medium text-white mb-6">
               Domy parterowe
             </h2>
+            {/* Telefon: całe zdjęcie, bez przycinania i bez tekstu na nim */}
+            <Image
+              src="/images/obszar-dzialalnosci/tyl.png"
+              alt="Domy parterowe S-BUD"
+              width={1774}
+              height={887}
+              sizes="100vw"
+              quality={65}
+              loading="lazy"
+              className="md:hidden -mx-4 mb-6 w-[calc(100%+2rem)] max-w-none h-auto"
+            />
             <p className="text-white/70 text-sm leading-relaxed mb-4">
               Nasza firma S-BUD z Wodzisławia Śląskiego specjalizuje się w
               budowie domów parterowych. Każda parterówka powstaje od
