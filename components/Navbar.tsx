@@ -29,13 +29,14 @@ export default function Navbar() {
 
   return (
     <>
+      {/* Telefon: zawsze lekko przezroczysty biały pasek, żeby czarne logo i przycisk menu były czytelne na każdym tle.
+          Komputer: na stronie głównej przezroczysty, po przewinięciu biały. */}
       <nav
-        className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
+        className={`fixed top-0 left-0 right-0 z-50 border-b max-md:border-gray-900/5 max-md:bg-white/80 max-md:shadow-sm max-md:backdrop-blur-lg md:transition-colors md:duration-300 ${
           isLight
-            ? 'bg-transparent border-b border-transparent shadow-none'
-            : 'bg-white border-b border-gray-100 shadow-sm'
+            ? 'md:bg-transparent md:border-transparent md:shadow-none'
+            : 'md:bg-white md:border-gray-100 md:shadow-sm'
         }`}
-        style={isLight ? undefined : { backdropFilter: transparent ? 'blur(14px)' : undefined }}
       >
         <div className="max-w-6xl mx-auto px-4 flex items-center justify-between h-24">
           <Link href="/" className="flex items-center">
@@ -124,32 +125,32 @@ export default function Navbar() {
           onClick={() => setIsOpen(false)}
         />
         <div
-          className={`absolute top-0 left-0 right-0 bg-white/50 backdrop-blur-xl pt-28 pb-8 px-6 flex flex-col gap-1 transition-transform duration-300 ease-in-out ${isOpen ? 'translate-y-0' : '-translate-y-full'}`}
+          className={`absolute top-0 left-0 right-0 bg-white/85 backdrop-blur-xl pt-28 pb-8 px-6 flex flex-col gap-1 transition-transform duration-300 ease-in-out ${isOpen ? 'translate-y-0' : '-translate-y-full'}`}
         >
           <Link
             href="/parterowy-z-garazem"
-            className="text-lg font-medium text-gray-900 py-3 border-b border-gray-100 hover:text-white/60 transition-colors"
+            className="text-lg font-medium text-gray-900 py-3 border-b border-gray-900/10 hover:text-gray-500 transition-colors"
             onClick={() => setIsOpen(false)}
           >
             Z garażem
           </Link>
           <Link
             href="/parterowy-bez-garazu"
-            className="text-lg font-medium text-gray-900 py-3 border-b border-gray-100 hover:text-white/60 transition-colors"
+            className="text-lg font-medium text-gray-900 py-3 border-b border-gray-900/10 hover:text-gray-500 transition-colors"
             onClick={() => setIsOpen(false)}
           >
             Bez garażu
           </Link>
           <Link
             href="/obszar-dzialalnosci"
-            className="text-lg font-medium text-gray-900 py-3 border-b border-gray-100 hover:text-white/60 transition-colors"
+            className="text-lg font-medium text-gray-900 py-3 border-b border-gray-900/10 hover:text-gray-500 transition-colors"
             onClick={() => setIsOpen(false)}
           >
             Obszar działalności
           </Link>
           <a
             href="#kontakt"
-            className="text-lg font-medium text-gray-900 py-3 border-b border-gray-100 hover:text-white/60 transition-colors block"
+            className="text-lg font-medium text-gray-900 py-3 border-b border-gray-900/10 hover:text-gray-500 transition-colors block"
             onClick={() => {
               setIsOpen(false)
               setTimeout(() => {
