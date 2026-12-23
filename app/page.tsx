@@ -337,7 +337,7 @@ export default function Home() {
         <section
           id="dalej"
           ref={statsRef}
-          className="bg-white px-4 py-8 border-b border-gray-100"
+          className="scroll-mt-20 bg-white px-4 py-8 border-b border-gray-100"
         >
           <div className="max-w-md mx-auto text-center divide-y divide-gray-100">
             <div className="py-8">
