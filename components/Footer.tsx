@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import PhoneIcon from '@/components/PhoneIcon'
+import MailIcon from '@/components/MailIcon'
 
 export default function Footer() {
   return (
@@ -95,7 +96,8 @@ export default function Footer() {
             <ul className="flex flex-col gap-3 text-sm">
               <li className="leading-relaxed">
                 ul. Rynek 6<br />
-                44-300 Wodzisław Śląski
+                44-300 Wodzisław Śląski<br />
+                NIP: 647-179-65-27
               </li>
               <li>
                 <a
@@ -108,12 +110,11 @@ export default function Footer() {
               <li>
                 <a
                   href="mailto:s_bud@onet.pl"
-                  className="hover:text-gray-900 transition-colors"
+                  className="inline-flex items-center gap-2 hover:text-gray-900 transition-colors"
                 >
-                  s_bud@onet.pl
+                  <MailIcon /> s_bud@onet.pl
                 </a>
               </li>
-              <li>NIP: 647-179-65-27</li>
             </ul>
           </div>
           <div>
@@ -243,7 +244,8 @@ export default function Footer() {
               <ul className="flex flex-col gap-3 text-sm">
                 <li className="leading-relaxed">
                   ul. Rynek 6<br />
-                  44-300 Wodzisław Śląski
+                  44-300 Wodzisław Śląski<br />
+                  NIP: 647-179-65-27
                 </li>
                 <li>
                   <a
@@ -256,12 +258,11 @@ export default function Footer() {
                 <li>
                   <a
                     href="mailto:s_bud@onet.pl"
-                    className="hover:text-gray-900 transition-colors"
+                    className="inline-flex items-center gap-2 hover:text-gray-900 transition-colors"
                   >
-                    s_bud@onet.pl
+                    <MailIcon /> s_bud@onet.pl
                   </a>
                 </li>
-                <li>NIP: 647-179-65-27</li>
               </ul>
             </div>
           </div>
