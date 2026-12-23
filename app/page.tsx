@@ -337,24 +337,24 @@ export default function Home() {
         <section
           id="dalej"
           ref={statsRef}
-          className="scroll-mt-20 bg-white px-4 py-8 border-b border-gray-100"
+          className="scroll-mt-20 bg-white px-4 py-8 md:p-0 border-b border-gray-100"
         >
-          <div className="max-w-md mx-auto text-center divide-y divide-gray-100">
-            <div className="py-8">
+          <div className="max-w-md md:max-w-none mx-auto text-center divide-y divide-gray-100 md:grid md:grid-cols-3 md:divide-x md:divide-y-0">
+            <div className="py-8 md:py-14">
               <div className="text-base md:text-lg text-gray-500">Ponad</div>
               <div className="my-1 text-5xl md:text-6xl font-medium text-gray-900 tabular-nums">
                 {count1}+
               </div>
               <div className="text-base md:text-lg text-gray-500">realizacji</div>
             </div>
-            <div className="py-8">
+            <div className="py-8 md:py-14">
               <div className="text-base md:text-lg text-gray-500">Blisko</div>
               <div className="my-1 text-5xl md:text-6xl font-medium text-gray-900 tabular-nums">
                 {count2} lat
               </div>
               <div className="text-base md:text-lg text-gray-500">doświadczenia</div>
             </div>
-            <div className="py-8">
+            <div className="py-8 md:py-14">
               <div className="text-base md:text-lg text-gray-500">W cenie</div>
               <div className="my-1 text-5xl md:text-6xl font-medium text-gray-900 tabular-nums">
                 {count3}%
