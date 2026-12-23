@@ -40,16 +40,16 @@ export default function SeoSection() {
     <div>
       {/* Intro — tekst na tle zdjęcia */}
       <section className="relative py-32 px-4 overflow-hidden">
-        {/* Telefon: rozmyte tło z tego samego zdjęcia, całe zdjęcie jest niżej, między nagłówkiem a tekstem */}
+        {/* Telefon: tło z już rozmytego pliku (bez filtra CSS), całe zdjęcie jest niżej, między nagłówkiem a tekstem */}
         <Image
-          src="/images/obszar-dzialalnosci/tyl.png"
+          src="/images/obszar-dzialalnosci/tyl-tlo.jpg"
           alt=""
           aria-hidden="true"
           fill
           sizes="100vw"
-          quality={65}
+          unoptimized
           loading="lazy"
-          className="md:hidden object-cover object-center blur-2xl scale-110"
+          className="md:hidden object-cover object-center"
         />
         {/* Komputer: zdjęcie na całą sekcję */}
         <Image

@@ -132,18 +132,18 @@ export default function Home() {
             style={{
               height: '120%',
               top: '-10%',
-              transform: `translateY(${parallaxY * 0.3}px)`,
+              transform: `translateY(${Math.round(parallaxY * 0.3)}px)`,
             }}
           >
-            {/* Telefon: rozmyte tło z tego samego zdjęcia, żeby nad i pod całym domem nie było pustych pasów */}
+            {/* Telefon: tło pod całym zdjęciem. Plik jest już rozmyty i przyciemniony, bez filtra CSS, żeby samo zdjęcie domu zostało ostre */}
             <Image
-              src="/images/obszar-dzialalnosci/landing.jpg"
+              src="/images/obszar-dzialalnosci/landing-tlo.jpg"
               alt=""
               aria-hidden="true"
               fill
               sizes="100vw"
               unoptimized
-              className="md:hidden object-cover object-center blur-2xl scale-110"
+              className="md:hidden object-cover object-center"
             />
             <Image
               src="/images/obszar-dzialalnosci/landing.jpg"
@@ -158,7 +158,8 @@ export default function Home() {
               onLoad={() => setHeroReady(true)}
             />
           </div>
-          <div className="absolute inset-0 bg-black/40" />
+          {/* Przyciemnienie tylko na komputerze: na telefonie napis nie leży na zdjęciu */}
+          <div className="hidden md:block absolute inset-0 bg-black/40" />
 
           {/* Mobile layout */}
           {/* Po przywróceniu kafelków: usuń justify-center */}
