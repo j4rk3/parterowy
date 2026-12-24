@@ -5,24 +5,33 @@ import CityAccordion from '@/components/CityAccordion'
 import PageHero from '@/components/PageHero'
 import PhoneIcon from '@/components/PhoneIcon'
 
-import { type City, type CityPhoto } from '@/lib/cities'
+import { type City, type CityPhoto, type CityWithContent } from '@/lib/cities'
 
 export { cities, getCity, type City } from '@/lib/cities'
 
+// Nagłówek strony: własny tekst miasta albo wspólny
+function cityHeading(city: City, dash = '–') {
+  return (
+    city.content?.heading ??
+    `Firma budowlana ${city.name} ${dash} Domy parterowe od projektu po wykończenie`
+  )
+}
+
 export function cityMetadata(city: City): Metadata {
+  const heading = cityHeading(city, '—')
   return {
-    title: `Firma budowlana ${city.name} — Domy parterowe od projektu po wykończenie | S-BUD`,
+    title: `${heading} | S-BUD`,
     description: `Budujemy domy parterowe w ${city.loc} i okolicach — od projektu, przez fundamenty, po stan deweloperski i pełne wykończenie. Sprawdź ofertę firmy budowlanej S-BUD.`,
     alternates: { canonical: `/${city.slug}` },
     openGraph: {
-      title: `Firma budowlana ${city.name} — Domy parterowe od projektu po wykończenie`,
+      title: heading,
       description: `Budujemy domy parterowe w ${city.loc} i okolicach — od projektu po pełne wykończenie wnętrz.`,
       url: `/${city.slug}`,
       images: [{ url: city.image }],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `Firma budowlana ${city.name} — Domy parterowe od projektu po wykończenie`,
+      title: heading,
       description: `Budujemy domy parterowe w ${city.loc} i okolicach — od projektu po pełne wykończenie wnętrz.`,
       images: [city.image],
     },
@@ -86,6 +95,19 @@ const processSteps = [
 const lead = 'text-gray-600 text-sm leading-relaxed'
 const heading = 'text-2xl font-medium text-gray-900'
 
+// Nie pozwala rozdzielić „S-BUD” między dwie linijki
+function Text({ children }: { children: string }) {
+  return children.split(/(S-BUD)/).map((part, i) =>
+    part === 'S-BUD' ? (
+      <span key={i} className="whitespace-nowrap">
+        {part}
+      </span>
+    ) : (
+      part
+    )
+  )
+}
+
 // Zdjęcie zawsze w całości, bez przycinania
 function Photo({
   photo,
@@ -148,13 +170,13 @@ function Intro({ city, className = '' }: { city: City; className?: string }) {
   )
 }
 
-function WhyText({ city, dark = false }: { city: City; dark?: boolean }) {
+function WhyText({ city }: { city: City }) {
   return (
     <>
-      <h2 className={`text-2xl font-medium mb-4 ${dark ? 'text-white' : 'text-gray-900'}`}>
+      <h2 className={`${heading} mb-4`}>
         Dlaczego warto postawić na dom parterowy?
       </h2>
-      <p className={`text-sm leading-relaxed ${dark ? 'text-white/70' : 'text-gray-600'}`}>
+      <p className={lead}>
         Domy parterowe {city.name} to obecnie jedno z najczęściej wybieranych
         rozwiązań architektonicznych na Śląsku. Wygodne, funkcjonalne,
         ekonomiczne i szybkie w budowie – idealnie wpisują się w oczekiwania
@@ -220,72 +242,97 @@ const narrow = 'max-w-4xl mx-auto px-4'
 const wide = 'max-w-5xl mx-auto px-4'
 const twoColumns = 'grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12'
 
-type LayoutProps = { city: City }
+function Paragraphs({ items, dark = false }: { items: string[]; dark?: boolean }) {
+  return (
+    <div className={`text-sm leading-relaxed space-y-4 ${dark ? 'text-white/70' : 'text-gray-600'}`}>
+      {items.map((text) => (
+        <p key={text}>
+          <Text>{text}</Text>
+        </p>
+      ))}
+    </div>
+  )
+}
 
-// Wodzisław Śląski: nagłówek po lewej, rozwijane linie po prawej, para zdjęć obok siebie
-function LayoutLinie({ city }: LayoutProps) {
-  const items = accordionItems(city)
+// Wodzisław Śląski: nagłówek po lewej, rozwijana lista po prawej, para zdjęć obok siebie
+function LayoutLinie({ city }: { city: CityWithContent }) {
+  const { intro, benefits, services, about } = city.content
   const [first, ...rest] = city.photos
   return (
     <div className="py-16 space-y-16">
-      <div className={narrow}>
-        <Intro city={city} className="md:text-left" />
+      <div className={`${narrow} text-center md:text-left`}>
+        <Paragraphs items={intro} />
       </div>
       <div className={wide}>
         <Photo photo={first} sizes="(max-width: 1023px) 100vw, 1024px" />
       </div>
       <section className={`${wide} ${twoColumns}`}>
         <div>
-          <WhyText city={city} />
+          <h2 className={`${heading} mb-4`}><Text>{benefits.title}</Text></h2>
+          <Paragraphs items={benefits.paragraphs} />
         </div>
-        <CityAccordion items={items.slice(0, 3)} variant="linie" />
+        <CityAccordion
+          items={[{ title: benefits.listTitle, content: benefits.list }]}
+          variant="linie"
+          open
+        />
       </section>
       <section className={wide}>
-        <div className="max-w-3xl mb-8">
-          <ProcessText city={city} />
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {processSteps.map((step) => (
-            <div key={step.title} className="border-t-2 border-gray-900 pt-4">
-              <h3 className="text-sm font-medium text-gray-900 mb-2">{step.title}</h3>
-              <p className="text-sm text-gray-500 leading-relaxed">{step.text}</p>
-            </div>
+        <h2 className={`${heading} mb-4`}><Text>{services.title}</Text></h2>
+        <Paragraphs items={services.paragraphs} />
+        <h3 className="mt-8 mb-6 text-sm font-medium text-gray-900">{services.listTitle}</h3>
+        <ul className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {services.list.map((text) => (
+            <li key={text} className={`${lead} border-t-2 border-gray-900 pt-4`}>
+              {text}
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
       <div className={wide}>
         <PhotoRow photos={rest} />
       </div>
-      <section className={`${wide} ${twoColumns}`}>
-        <div>
-          <AboutText city={city} />
-        </div>
-        <CityAccordion items={items.slice(3)} variant="linie" />
-      </section>
       <section className={wide}>
-        <QualityText city={city} />
+        <h2 className={`${heading} mb-4`}><Text>{about.title}</Text></h2>
+        <Paragraphs items={about.paragraphs} />
       </section>
     </div>
   )
 }
 
-// Żory: zdjęcie obok wstępu, proces jako oś kroków, rozwijane teksty w szarych kartach
-function LayoutKarty({ city }: LayoutProps) {
-  const items = accordionItems(city)
+// Żory: zdjęcie obok wstępu, zalety w rozwijanej szarej karcie, usługi na osi z numerami
+function LayoutKarty({ city }: { city: CityWithContent }) {
+  const { intro, benefits, services, about } = city.content
   const [first, second] = city.photos
   return (
     <div className="py-16 space-y-16">
       <div className={`${wide} ${twoColumns} items-center`}>
         <Photo photo={first} sizes="(max-width: 767px) 100vw, 512px" className="md:order-2" />
-        <Intro city={city} className="md:text-left" />
+        <div className="text-center md:text-left">
+          <Paragraphs items={intro} />
+        </div>
       </div>
       <section className={narrow}>
-        <div className="mb-10">
-          <ProcessText city={city} />
+        <h2 className={`${heading} mb-4`}><Text>{benefits.title}</Text></h2>
+        <Paragraphs items={benefits.paragraphs} />
+        <div className="mt-8">
+          <CityAccordion
+            items={[{ title: benefits.listTitle, content: benefits.list }]}
+            variant="karty"
+            open
+          />
         </div>
+      </section>
+      <div className={narrow}>
+        <Photo photo={second} />
+      </div>
+      <section className={narrow}>
+        <h2 className={`${heading} mb-4`}><Text>{services.title}</Text></h2>
+        <Paragraphs items={services.paragraphs} />
+        <h3 className="mt-8 mb-6 text-sm font-medium text-gray-900">{services.listTitle}</h3>
         <ol>
-          {processSteps.map((step, i) => (
-            <li key={step.title} className="relative flex gap-5 pb-8 last:pb-0 group">
+          {services.list.map((text, i) => (
+            <li key={text} className="relative flex gap-5 pb-6 last:pb-0 group">
               <span
                 aria-hidden="true"
                 className="absolute left-5 top-10 bottom-0 w-px bg-gray-200 group-last:hidden"
@@ -296,83 +343,83 @@ function LayoutKarty({ city }: LayoutProps) {
               >
                 {i + 1}
               </span>
-              <div className="pt-2">
-                <h3 className="text-sm font-medium text-gray-900 mb-2">{step.title}</h3>
-                <p className="text-sm text-gray-500 leading-relaxed">{step.text}</p>
-              </div>
+              <p className={`${lead} pt-2`}>{text}</p>
             </li>
           ))}
         </ol>
       </section>
       <section className={narrow}>
-        <div className="mb-8">
-          <WhyText city={city} />
-        </div>
-        <CityAccordion items={items.slice(0, 3)} variant="karty" />
-      </section>
-      <div className={narrow}>
-        <Photo photo={second} />
-      </div>
-      <section className={narrow}>
-        <div className="mb-8">
-          <AboutText city={city} />
-        </div>
-        <CityAccordion items={items.slice(3)} variant="karty" />
-      </section>
-      <section className={narrow}>
-        <QualityText city={city} />
+        <h2 className={`${heading} mb-4`}><Text>{about.title}</Text></h2>
+        <Paragraphs items={about.paragraphs} />
       </section>
     </div>
   )
 }
 
-// Jastrzębie-Zdrój: ciemny pas z numerowanymi rozwijanymi tekstami, proces w szarych polach
-function LayoutCiemny({ city }: LayoutProps) {
-  const items = accordionItems(city)
+// Jastrzębie-Zdrój: ciemne pasy z rozwijanymi listami, etapy budowy w szarych polach
+function LayoutCiemny({ city }: { city: CityWithContent }) {
+  const { intro, benefits, specialty, services, about } = city.content
   const [first, second] = city.photos
   return (
-    <div className="py-16 space-y-16">
-      <div className={narrow}>
-        <Intro city={city} />
+    <div className="pt-16 space-y-16">
+      <div className={`${narrow} text-center`}>
+        <Paragraphs items={intro} />
       </div>
       <section className="bg-gray-950 py-16">
         <div className={narrow}>
           <div className="mb-8 text-center">
-            <WhyText city={city} dark />
+            <h2 className="text-2xl font-medium text-white mb-4"><Text>{benefits.title}</Text></h2>
+            <Paragraphs items={benefits.paragraphs} dark />
           </div>
-          <CityAccordion items={items.slice(0, 3)} variant="ciemny" />
+          <CityAccordion
+            items={[{ title: benefits.listTitle, content: benefits.list }]}
+            variant="ciemny"
+            open
+          />
         </div>
       </section>
       <div className={wide}>
         <Photo photo={first} sizes="(max-width: 1023px) 100vw, 1024px" />
       </div>
-      <section className={narrow}>
-        <div className="mb-8">
-          <AboutText city={city} />
-        </div>
-      </section>
-      <section className="bg-gray-950 py-16">
-        <div className={narrow}>
-          <CityAccordion items={items.slice(3)} variant="ciemny" start={4} />
-        </div>
-      </section>
+      {specialty && (
+        <section className={narrow}>
+          <h2 className={`${heading} mb-4`}><Text>{specialty.title}</Text></h2>
+          <Paragraphs items={specialty.paragraphs} />
+        </section>
+      )}
       <section className={wide}>
         <div className="max-w-3xl mx-auto mb-8 text-center">
-          <ProcessText city={city} />
+          <h2 className={`${heading} mb-4`}><Text>{services.title}</Text></h2>
+          <Paragraphs items={services.paragraphs} />
+          <h3 className="mt-4 text-sm font-medium text-gray-900">{services.listTitle}</h3>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {processSteps.map((step) => (
-            <div key={step.title} className="rounded-2xl bg-gray-50 p-6">
-              <h3 className="text-sm font-medium text-gray-900 mb-2">{step.title}</h3>
-              <p className="text-sm text-gray-500 leading-relaxed">{step.text}</p>
-            </div>
+        <ol className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {services.list.map((text, i) => (
+            <li key={text} className="rounded-2xl bg-gray-50 p-6">
+              <span aria-hidden="true" className="block mb-2 text-xl font-medium text-gray-400">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <p className={lead}>{text}</p>
+            </li>
           ))}
-        </div>
+        </ol>
       </section>
-      <section className={`${wide} ${twoColumns} items-center`}>
-        <Photo photo={second} sizes="(max-width: 767px) 100vw, 512px" />
-        <div>
-          <QualityText city={city} />
+      <section className="bg-gray-950 py-16 mb-16">
+        <div className={`${wide} ${twoColumns} items-center`}>
+          <Photo photo={second} sizes="(max-width: 767px) 100vw, 512px" />
+          <div>
+            <h2 className="text-2xl font-medium text-white mb-4"><Text>{about.title}</Text></h2>
+            <Paragraphs items={about.paragraphs} dark />
+            {about.listTitle && about.list && (
+              <div className="mt-6">
+                <CityAccordion
+                  items={[{ title: about.listTitle, content: about.list }]}
+                  variant="ciemny"
+                  open
+                />
+              </div>
+            )}
+          </div>
         </div>
       </section>
     </div>
@@ -380,7 +427,7 @@ function LayoutCiemny({ city }: LayoutProps) {
 }
 
 // Rybnik: najpierw o firmie, rozwijane teksty z pionową kreską, proces jako tabela
-function LayoutSiatka({ city }: LayoutProps) {
+function LayoutSiatka({ city }: { city: City }) {
   const items = accordionItems(city)
   const [first, second] = city.photos
   return (
@@ -427,15 +474,20 @@ function LayoutSiatka({ city }: LayoutProps) {
   )
 }
 
-const layouts = {
-  linie: LayoutLinie,
-  karty: LayoutKarty,
-  ciemny: LayoutCiemny,
-  siatka: LayoutSiatka,
+function CityLayoutView({ city }: { city: City }) {
+  switch (city.layout) {
+    case 'karty':
+      return <LayoutKarty city={city} />
+    case 'ciemny':
+      return <LayoutCiemny city={city} />
+    case 'siatka':
+      return <LayoutSiatka city={city} />
+    default:
+      return <LayoutLinie city={city} />
+  }
 }
 
 export default function CityPage({ city }: { city: City }) {
-  const Layout = layouts[city.layout]
   return (
     <div className="bg-white min-h-screen">
       {/* Hero */}
@@ -451,20 +503,23 @@ export default function CityPage({ city }: { city: City }) {
           S-BUD · {city.name}
         </p>
         <h1 className="text-2xl md:text-4xl font-medium text-white max-w-3xl leading-tight">
-          Firma budowlana {city.name} – Domy parterowe od projektu po wykończenie
+          {cityHeading(city)}
         </h1>
       </PageHero>
 
-      <Layout city={city} />
+      <CityLayoutView city={city} />
 
       <div className="max-w-4xl mx-auto px-4 pb-16">
         {/* CTA */}
         <div className="bg-gray-50 rounded-2xl p-8 text-center">
           <h2 className="text-xl font-medium text-gray-900 mb-3">
-            Skontaktuj się z nami
+            <Text>{city.content?.contact.title ?? 'Skontaktuj się z nami'}</Text>
           </h2>
           <p className="text-sm text-gray-500 mb-6">
-            Zrealizuj swój dom parterowy w {city.loc} z firmą S-BUD
+            <Text>
+              {city.content?.contact.text ??
+                `Zrealizuj swój dom parterowy w ${city.loc} z firmą S-BUD`}
+            </Text>
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <a

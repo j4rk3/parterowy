@@ -1,6 +1,6 @@
 import type { CityLayout } from '@/lib/cities'
 
-type Item = { title: string; content: string }
+type Item = { title: string; content: string | string[] } // string[] = lista punktów
 
 const summaryBase =
   'flex cursor-pointer list-none items-center gap-4 text-left text-sm font-medium [&::-webkit-details-marker]:hidden'
@@ -31,28 +31,41 @@ function Chevron() {
   )
 }
 
+function Content({ content, className }: { content: Item['content']; className: string }) {
+  if (typeof content === 'string') return <p className={className}>{content}</p>
+  return (
+    <div className={className}>
+      <ul className="list-disc space-y-2 pl-5">
+        {content.map((text) => (
+          <li key={text}>{text}</li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
 // Rozwijane teksty na stronach miast, w czterech wyglądach.
 // <details> działa bez JavaScriptu, a ukryty tekst jest w HTML, więc widzi go też Google.
 export default function CityAccordion({
   items,
   variant,
-  start = 1,
+  open = false,
 }: {
   items: Item[]
   variant: CityLayout
-  /** Numer pierwszej pozycji w wyglądzie „ciemny” */
-  start?: number
+  /** Od razu rozwinięte */
+  open?: boolean
 }) {
   if (variant === 'karty') {
     return (
       <div className="space-y-3">
         {items.map((item) => (
-          <details key={item.title} className="group rounded-2xl bg-gray-100 open:bg-gray-50">
+          <details key={item.title} open={open} className="group rounded-2xl bg-gray-100 open:bg-gray-50">
             <summary className={`${summaryBase} px-5 py-4 text-gray-900`}>
               {item.title}
               <Chevron />
             </summary>
-            <p className="px-5 pb-5 text-sm leading-relaxed text-gray-600">{item.content}</p>
+            <Content content={item.content} className="px-5 pb-5 text-sm leading-relaxed text-gray-600" />
           </details>
         ))}
       </div>
@@ -62,16 +75,13 @@ export default function CityAccordion({
   if (variant === 'ciemny') {
     return (
       <div className="divide-y divide-white/15 border-y border-white/15">
-        {items.map((item, i) => (
-          <details key={item.title} className="group">
+        {items.map((item) => (
+          <details key={item.title} open={open} className="group">
             <summary className={`${summaryBase} py-5 text-white`}>
-              <span aria-hidden="true" className="w-8 shrink-0 text-white/50">
-                {String(start + i).padStart(2, '0')}
-              </span>
               {item.title}
               <Plus className="text-xl text-white/60" />
             </summary>
-            <p className="pb-6 pl-12 text-sm leading-relaxed text-white/70">{item.content}</p>
+            <Content content={item.content} className="pb-6 text-sm leading-relaxed text-white/70" />
           </details>
         ))}
       </div>
@@ -84,6 +94,7 @@ export default function CityAccordion({
         {items.map((item) => (
           <details
             key={item.title}
+            open={open}
             className="group border-l-4 border-gray-200 pl-5 transition-colors open:border-gray-900"
           >
             <summary className={`${summaryBase} py-3 text-gray-900`}>
@@ -95,7 +106,7 @@ export default function CityAccordion({
                 +
               </span>
             </summary>
-            <p className="pb-3 text-sm leading-relaxed text-gray-600">{item.content}</p>
+            <Content content={item.content} className="pb-3 text-sm leading-relaxed text-gray-600" />
           </details>
         ))}
       </div>
@@ -105,12 +116,12 @@ export default function CityAccordion({
   return (
     <div>
       {items.map((item) => (
-        <details key={item.title} className="group border-b border-gray-200">
+        <details key={item.title} open={open} className="group border-b border-gray-200">
           <summary className={`${summaryBase} py-4 text-gray-900`}>
             {item.title}
             <Plus className="text-gray-400" />
           </summary>
-          <p className="pb-4 text-sm leading-relaxed text-gray-500">{item.content}</p>
+          <Content content={item.content} className="pb-4 text-sm leading-relaxed text-gray-500" />
         </details>
       ))}
     </div>
