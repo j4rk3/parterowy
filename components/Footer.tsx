@@ -141,8 +141,15 @@ export default function Footer() {
                   href="https://osiedlekasperczyka.pl/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm hover:text-gray-900 transition-colors"
+                  className="inline-flex items-center gap-3 text-sm hover:text-gray-900 transition-colors"
                 >
+                  <Image
+                    src="/images/osiedla/kasperczyka.jpg"
+                    alt=""
+                    width={40}
+                    height={40}
+                    className="w-10 h-10 shrink-0 rounded-lg object-cover"
+                  />
                   Osiedle Kasperczyka
                 </a>
               </li>
@@ -151,8 +158,15 @@ export default function Footer() {
                   href="https://osiedleczarneckiego.pl/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm hover:text-gray-900 transition-colors"
+                  className="inline-flex items-center gap-3 text-sm hover:text-gray-900 transition-colors"
                 >
+                  <Image
+                    src="/images/osiedla/czarneckiego.jpg"
+                    alt=""
+                    width={40}
+                    height={40}
+                    className="w-10 h-10 shrink-0 rounded-lg object-cover"
+                  />
                   Osiedle Czarneckiego
                 </a>
               </li>
@@ -284,17 +298,39 @@ export default function Footer() {
               href="https://osiedlekasperczyka.pl/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm text-gray-500 hover:text-gray-900 transition-colors"
+              className="inline-flex items-center gap-3 text-sm text-gray-500 hover:text-gray-900 transition-colors"
             >
-              Osiedle Kasperczyka
+              <Image
+                src="/images/osiedla/kasperczyka.jpg"
+                alt=""
+                width={40}
+                height={40}
+                className="w-10 h-10 shrink-0 rounded-lg object-cover"
+              />
+              <span className="leading-snug">
+                Osiedle
+                <br />
+                Kasperczyka
+              </span>
             </a>
             <a
               href="https://osiedleczarneckiego.pl/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm text-gray-500 hover:text-gray-900 transition-colors"
+              className="inline-flex items-center gap-3 text-sm text-gray-500 hover:text-gray-900 transition-colors"
             >
-              Osiedle Czarneckiego
+              <Image
+                src="/images/osiedla/czarneckiego.jpg"
+                alt=""
+                width={40}
+                height={40}
+                className="w-10 h-10 shrink-0 rounded-lg object-cover"
+              />
+              <span className="leading-snug">
+                Osiedle
+                <br />
+                Czarneckiego
+              </span>
             </a>
           </div>
         </div>
