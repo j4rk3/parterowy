@@ -30,12 +30,12 @@ export default function Navbar() {
   return (
     <>
       {/* Telefon: zawsze lekko przezroczysty biały pasek, żeby czarne logo i przycisk menu były czytelne na każdym tle.
-          Komputer: na stronie głównej przezroczysty, po przewinięciu biały. */}
+          Komputer: na stronie głównej przezroczysty, po przewinięciu i na podstronach lekko przezroczysty biały. */}
       <nav
-        className={`fixed top-0 left-0 right-0 z-50 border-b max-md:border-gray-900/5 max-md:bg-white/80 max-md:shadow-sm max-md:backdrop-blur-lg md:transition-colors md:duration-300 ${
+        className={`fixed top-0 left-0 right-0 z-50 border-b max-md:border-gray-900/5 max-md:bg-white/65 max-md:shadow-sm max-md:backdrop-blur-lg md:transition md:duration-300 ${
           isLight
-            ? 'md:bg-transparent md:border-transparent md:shadow-none'
-            : 'md:bg-white md:border-gray-100 md:shadow-sm'
+            ? 'md:bg-transparent md:border-transparent md:shadow-none md:backdrop-blur-none'
+            : 'md:bg-white/80 md:border-gray-900/5 md:shadow-sm md:backdrop-blur-lg'
         }`}
       >
         <div className="max-w-6xl mx-auto px-4 flex items-center justify-between h-24">
