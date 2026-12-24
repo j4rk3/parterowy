@@ -1,6 +1,6 @@
 import type { CityLayout } from '@/lib/cities'
 
-type Item = { title: string; content: string | string[] } // string[] = lista punktów
+type Item = { title: string; content: string[] }
 
 const summaryBase =
   'flex cursor-pointer list-none items-center gap-4 text-left text-sm font-medium [&::-webkit-details-marker]:hidden'
@@ -32,7 +32,6 @@ function Chevron() {
 }
 
 function Content({ content, className }: { content: Item['content']; className: string }) {
-  if (typeof content === 'string') return <p className={className}>{content}</p>
   return (
     <div className={className}>
       <ul className="list-disc space-y-2 pl-5">
@@ -44,7 +43,7 @@ function Content({ content, className }: { content: Item['content']; className: 
   )
 }
 
-// Rozwijane teksty na stronach miast, w czterech wyglądach.
+// Rozwijane listy na stronach miast, w czterech wyglądach.
 // <details> działa bez JavaScriptu, a ukryty tekst jest w HTML, więc widzi go też Google.
 export default function CityAccordion({
   items,

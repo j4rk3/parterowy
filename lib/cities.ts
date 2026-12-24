@@ -30,7 +30,7 @@ export type CityContent = {
   contact: { title: string; text: string }
 }
 
-type CityBase = {
+export type City = {
   slug: string // np. 'dom-parterowy-rybnik'
   name: string // mianownik: 'Rybnik'
   loc: string // miejscownik (w ...): 'Rybniku'
@@ -38,17 +38,10 @@ type CityBase = {
   image: string // zdjęcie w nagłówku i na karcie w /obszar-dzialalnosci
   imageWidth: number
   imageHeight: number
+  layout: CityLayout
+  content: CityContent
   photos: CityPhoto[] // zdjęcia w treści; każde tylko w jednym mieście
 }
-
-// Rybnik (układ „siatka”) ma na razie wspólny tekst z components/CityPage.tsx
-export type CityWithContent = CityBase & {
-  layout: Exclude<CityLayout, 'siatka'>
-  content: CityContent
-}
-export type City =
-  | CityWithContent
-  | (CityBase & { layout: 'siatka'; content?: undefined })
 
 const zory: CityContent = {
   heading:
@@ -89,7 +82,7 @@ const zory: CityContent = {
   about: {
     title: 'S-BUD – doświadczenie i solidność w budownictwie',
     paragraphs: [
-      'Od ponad 16 lat działamy w branży budowlanej, realizując projekty dla klientów indywidualnych. Nasze doświadczenie pozwala nam dobierać rozwiązania odpowiadające zarówno wymaganiom technicznym, jak i oczekiwaniom inwestorów.',
+      'Od blisko 20 lat działamy w branży budowlanej, realizując projekty dla klientów indywidualnych. Nasze doświadczenie pozwala nam dobierać rozwiązania odpowiadające zarówno wymaganiom technicznym, jak i oczekiwaniom inwestorów.',
       'Działamy w Żorach oraz okolicznych miejscowościach, oferując profesjonalne podejście, rzetelność i indywidualne podejście do każdej inwestycji.',
     ],
   },
@@ -103,7 +96,7 @@ const wodzislaw: CityContent = {
   heading:
     'Firma budowlana Wodzisław Śląski – budowa domów parterowych i jednorodzinnych',
   intro: [
-    'Szukasz sprawdzonej firmy budowlanej w Wodzisławiu Śląskim, która pomoże Ci zrealizować marzenie o własnym domu? S-BUD od ponad 16 lat działa w branży budowlanej, realizując inwestycje mieszkaniowe dla klientów indywidualnych.',
+    'Szukasz sprawdzonej firmy budowlanej w Wodzisławiu Śląskim, która pomoże Ci zrealizować marzenie o własnym domu? S-BUD od blisko 20 lat działa w branży budowlanej, realizując inwestycje mieszkaniowe dla klientów indywidualnych.',
     'Specjalizujemy się w budowie nowoczesnych domów jednorodzinnych, w szczególności domów parterowych. Łączymy praktyczne rozwiązania konstrukcyjne z nowoczesną architekturą, dbając o jakość wykonania i trwałość budynków.',
   ],
   benefits: {
@@ -139,7 +132,7 @@ const wodzislaw: CityContent = {
   about: {
     title: 'S-BUD – lokalna firma budowlana z doświadczeniem',
     paragraphs: [
-      'Działamy na terenie Wodzisławia Śląskiego, Rybnika, Jastrzębia-Zdroju, Żor i okolicznych miejscowości. Ponad 16 lat doświadczenia pozwoliło nam zdobyć praktyczną wiedzę i wypracować standardy, które wykorzystujemy przy realizacji kolejnych projektów.',
+      'Działamy na terenie Wodzisławia Śląskiego, Rybnika, Jastrzębia-Zdroju, Żor i okolicznych miejscowości. Blisko 20 lat doświadczenia pozwoliło nam zdobyć praktyczną wiedzę i wypracować standardy, które wykorzystujemy przy realizacji kolejnych projektów.',
       'Naszym priorytetem jest solidność, odpowiednia organizacja prac i rozwiązania dopasowane do charakteru każdej inwestycji.',
     ],
   },
@@ -196,7 +189,7 @@ const jastrzebie: CityContent = {
   about: {
     title: 'Dlaczego warto wybrać S-BUD?',
     paragraphs: [
-      'Ponad 16 lat doświadczenia w branży budowlanej to wiedza, którą wykorzystujemy podczas realizacji kolejnych inwestycji.',
+      'Blisko 20 lat doświadczenia w branży budowlanej to wiedza, którą wykorzystujemy podczas realizacji kolejnych inwestycji.',
     ],
     listTitle: 'Stawiamy na:',
     list: [
@@ -210,6 +203,66 @@ const jastrzebie: CityContent = {
   contact: {
     title: 'Budowa domu w Jastrzębiu-Zdroju? Postaw na doświadczenie S-BUD',
     text: 'Jeżeli planujesz budowę domu jednorodzinnego lub nowoczesnego domu parterowego, zapraszamy do kontaktu. Poznaj możliwości współpracy z S-BUD i powierz swoją inwestycję firmie z doświadczeniem w realizacji nowoczesnego budownictwa.',
+  },
+}
+
+const rybnik: CityContent = {
+  heading: 'Firma budowlana Rybnik – domy parterowe na lata',
+  intro: [
+    'Planujesz dom, w którym wszystko jest pod ręką, a z salonu wychodzi się prosto do ogrodu? S-BUD buduje nowoczesne domy jednorodzinne w Rybniku i okolicach. Najchętniej stawiamy domy parterowe: proste w bryle i wygodne na co dzień.',
+    'W branży budowlanej działamy od blisko 20 lat i pracujemy dla klientów indywidualnych. Wspieramy inwestora od wyboru projektu, przez fundamenty i konstrukcję, aż po prace wykończeniowe.',
+  ],
+  about: {
+    title: 'Dlaczego inwestorzy z Rybnika mogą nam zaufać?',
+    paragraphs: [
+      'Dobrze zbudowany dom to efekt planowania, a nie przypadku. Dlatego przed rozpoczęciem prac ustalamy z inwestorem ich zakres, a potem pilnujemy kolejności i jakości robót.',
+    ],
+    listTitle: 'Co zyskujesz, budując z S-BUD:',
+    list: [
+      'blisko 20 lat praktyki w budownictwie,',
+      'jasno określony zakres prac,',
+      'materiały i technologie, które znamy i sprawdziliśmy,',
+      'rozwiązania dobrane do Twojej działki i potrzeb.',
+    ],
+  },
+  specialty: {
+    title: 'Płaski dach i prosta bryła',
+    paragraphs: [
+      'Nowoczesny dom parterowy dobrze wygląda z płaskim dachem, a my mamy w takich dachach szczególne doświadczenie. Dbamy o ich szczelność i ocieplenie, bo od tego zależy trwałość całego budynku.',
+    ],
+  },
+  benefits: {
+    title: 'Domy parterowe Rybnik – wygoda bez schodów',
+    paragraphs: [
+      'Na jednym poziomie łatwiej się żyje, i z małymi dziećmi, i na emeryturze. Parter pozwala też swobodnie połączyć kuchnię, jadalnię i salon, a sypialnie odsunąć w cichszą część domu.',
+    ],
+    listTitle: 'Na co stawiamy w projektach:',
+    list: [
+      'czytelny podział na część wspólną i prywatną,',
+      'duże okna i jasne wnętrza,',
+      'wygodne wyjście na taras i do ogrodu,',
+      'dobrą izolację, która ogranicza straty ciepła,',
+      'elewacje, które nie wychodzą z mody.',
+    ],
+  },
+  services: {
+    title: 'Budowa domu w Rybniku krok po kroku',
+    paragraphs: [
+      'Budowa składa się z wielu etapów, a każdy z nich zależy od poprzedniego. Koordynujemy prace tak, żeby jeden etap płynnie przechodził w drugi.',
+    ],
+    listTitle: 'W czym możemy Ci pomóc:',
+    list: [
+      'wybór projektu dopasowanego do działki,',
+      'przygotowanie terenu i roboty ziemne,',
+      'fundamenty,',
+      'ściany i konstrukcja budynku,',
+      'dach wraz z izolacją,',
+      'instalacje i wykończenie w ustalonym zakresie.',
+    ],
+  },
+  contact: {
+    title: 'Chcesz zbudować dom w Rybniku?',
+    text: 'Zadzwoń albo napisz do S-BUD. Opowiedz nam o swojej działce i o domu, jaki sobie wyobrażasz, a my podpowiemy, od czego zacząć.',
   },
 }
 
@@ -304,6 +357,7 @@ export const cities: City[] = [
     imageWidth: 1670,
     imageHeight: 941,
     layout: 'siatka',
+    content: rybnik,
     photos: [
       {
         src: '/images/obszar-dzialalnosci/miasta/rybnik-1.jpg',
